@@ -1,0 +1,13 @@
+"use client";
+
+import type { SVGProps } from "react";
+
+export default function IconElevenLabsSolid(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1em" height="1em" fill="#EF4444" role="img" aria-label="Eleven Labs" {...props}>
+      <g transform="translate(64 64) scale(37.333333)">
+      <path d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/>
+      </g>
+    </svg>
+  );
+}

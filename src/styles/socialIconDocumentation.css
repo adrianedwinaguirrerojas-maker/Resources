@@ -1,0 +1,820 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+  --si-black: #0a0a0f;
+  --si-ink: #14141c;
+  --si-gray-dark: #5b5b6b;
+  --si-gray: #8e8e9e;
+  --si-gray-light: #e1e1ea;
+  --si-border: #e8e8f0;
+  --si-white: #ffffff;
+  --si-bg-soft: #f6f6fa;
+
+  --si-accent: #0f2a7a;
+  --si-accent-2: #1d3b8f;
+  --si-gradient: linear-gradient(135deg, #0a1f5c 0%, #1d3b8f 100%);
+  --si-accent-soft: rgba(10, 31, 92, 0.1);
+
+  --si-code-bg: #0a0f1f;
+  --si-code-text: #e6e6f2;
+  --si-code-muted: #7d7d96;
+
+  --si-radius: 20px;
+  --si-shadow: 0 1px 2px rgba(10, 10, 15, 0.04),
+    0 8px 24px rgba(10, 10, 15, 0.04);
+}
+
+/* =========================================
+   BASE
+========================================= */
+
+.si-documentation,
+.si-documentation * {
+  box-sizing: border-box;
+}
+
+.si-documentation {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--si-black);
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.si-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--si-border);
+  border-radius: var(--si-radius);
+  background: var(--si-white);
+  box-shadow: var(--si-shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.si-card:hover {
+  border-color: #d4d4e2;
+  box-shadow: 0 2px 4px rgba(10, 10, 15, 0.04),
+    0 20px 48px rgba(10, 10, 15, 0.08);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.si-header {
+  min-height: 60px;
+  padding: 0 16px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--si-border);
+  background: var(--si-white);
+}
+
+.si-header span {
+  position: relative;
+  min-width: 0;
+  padding-left: 16px;
+  overflow: hidden;
+  color: var(--si-black);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Punto de color antes del título */
+.si-header span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--si-gradient);
+  box-shadow: 0 0 0 3px rgba(10, 31, 92, 0.12);
+  transform: translateY(-50%);
+}
+
+.si-header button {
+  flex-shrink: 0;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  background: var(--si-black);
+  color: var(--si-white);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.si-header button:hover {
+  background: var(--si-gradient);
+  box-shadow: 0 8px 22px rgba(10, 31, 92, 0.4);
+  transform: translateY(-2px);
+}
+
+.si-header button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* =========================================
+   CODE BLOCK (oscuro)
+========================================= */
+
+.si-card pre {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 26px;
+  overflow-x: auto;
+  background: var(--si-code-bg);
+  scrollbar-width: thin;
+  scrollbar-color: #34344a transparent;
+}
+
+.si-card pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.si-card pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.si-card pre::-webkit-scrollbar-thumb {
+  background: #34344a;
+  border-radius: 100px;
+}
+
+.si-card code {
+  color: var(--si-code-text);
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.85;
+  white-space: pre;
+  user-select: text;
+}
+
+/* =========================================
+   PREVIEW (oscuro, para que el glow brille)
+========================================= */
+
+.si-preview {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(46, 90, 210, 0.22) 0%,
+      transparent 55%
+    ),
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    #060a17;
+  background-size:
+    100% 100%,
+    22px 22px,
+    100% 100%;
+}
+
+.si-preview > * {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex-shrink: 1;
+}
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.si-control {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 26px;
+  border: 1px solid var(--si-border);
+  border-radius: var(--si-radius);
+  background: var(--si-white);
+  box-shadow: var(--si-shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.si-control:hover {
+  border-color: #d4d4e2;
+}
+
+.si-control h3 {
+  margin: 0;
+  color: var(--si-black);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.si-control-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Valor actual como "pill" */
+.si-control-title span {
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--si-accent-soft);
+  color: var(--si-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================
+   RANGE
+========================================= */
+
+.si-control input[type="range"] {
+  width: 100%;
+  height: 6px;
+  margin: 6px 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 100px;
+  background: var(--si-gray-light);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.si-control input[type="range"]::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 4px solid var(--si-white);
+  border-radius: 50%;
+  background: var(--si-gradient);
+  box-shadow:
+    0 0 0 1px rgba(10, 31, 92, 0.35),
+    0 4px 12px rgba(10, 31, 92, 0.45);
+  cursor: grab;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.si-control input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 6px var(--si-accent-soft),
+    0 4px 14px rgba(10, 31, 92, 0.55);
+}
+
+.si-control input[type="range"]:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.si-control input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--si-white);
+  border-radius: 50%;
+  background: var(--si-accent);
+  box-shadow:
+    0 0 0 1px rgba(10, 31, 92, 0.35),
+    0 4px 12px rgba(10, 31, 92, 0.45);
+  cursor: grab;
+}
+
+.si-control input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 100px;
+  background: var(--si-gray-light);
+}
+
+.si-control input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 100px;
+  background: var(--si-gradient);
+}
+
+/* =========================================
+   BUTTONS (Glow effect / Auto)
+========================================= */
+
+.si-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.si-buttons > button {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--si-border);
+  border-radius: 100px;
+  background: var(--si-white);
+  color: var(--si-black);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Indicador (LED) antes del texto */
+.si-buttons > button:first-child::before,
+.si-buttons > button.si-toggle::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--si-gray-light);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.si-buttons > button:hover:not(:disabled) {
+  border-color: var(--si-black);
+  transform: translateY(-2px);
+}
+
+.si-buttons > button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Glow encendido */
+.si-buttons > button.active {
+  border-color: transparent;
+  background: var(--si-gradient);
+  color: var(--si-white);
+  box-shadow:
+    0 8px 24px rgba(10, 31, 92, 0.45),
+    0 0 0 4px var(--si-accent-soft);
+}
+
+.si-buttons > button.active:hover {
+  border-color: transparent;
+}
+
+.si-buttons > button.active::before {
+  background: var(--si-white);
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9);
+}
+
+.si-buttons > button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   COLOR PICKER
+========================================= */
+
+.si-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px 0 8px;
+  border: 1px solid var(--si-border);
+  border-radius: 100px;
+  background: var(--si-bg-soft);
+  color: var(--si-gray-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.si-color:hover {
+  border-color: var(--si-black);
+  background: var(--si-white);
+}
+
+.si-color input[type="color"] {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  order: -1;
+  box-shadow:
+    0 0 0 2px var(--si-white),
+    0 0 0 3px var(--si-gray-light);
+  transition: transform 0.2s ease;
+}
+
+.si-color input[type="color"]:hover {
+  transform: scale(1.1);
+}
+
+.si-color input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.si-color input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.si-color input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.si-color span {
+  color: var(--si-black);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* =========================================
+   RESPONSIVE DOCUMENTATION
+========================================= */
+
+.si-responsive {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.si-responsive-info {
+  padding: 28px 26px 10px;
+}
+
+.si-responsive-info h3 {
+  margin: 0;
+  color: var(--si-black);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.si-responsive-info p {
+  max-width: 650px;
+  margin: 10px 0 0;
+  color: var(--si-gray-dark);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.si-responsive-info strong {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--si-accent-soft);
+  color: var(--si-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   RESPONSIVE EXAMPLES
+========================================= */
+
+.si-example {
+  width: auto;
+  min-width: 0;
+  margin: 18px;
+  overflow: hidden;
+  border: 1px solid var(--si-border);
+  border-radius: 16px;
+  background: var(--si-white);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.si-example:hover {
+  border-color: #cfcfe0;
+  box-shadow: 0 12px 32px rgba(10, 10, 15, 0.07);
+}
+
+.si-example .si-header {
+  min-height: 56px;
+  padding: 0 14px 0 18px;
+}
+
+.si-example pre {
+  padding: 22px 24px;
+}
+
+.si-example code {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.si-description {
+  margin: 0;
+  padding: 18px 24px 22px;
+  color: var(--si-gray-dark);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.si-description strong {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--si-accent-soft);
+  color: var(--si-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   FOCUS
+========================================= */
+
+.si-header button:focus-visible,
+.si-buttons > button:focus-visible,
+.si-color:focus-within,
+.si-control input[type="range"]:focus-visible {
+  outline: 2px solid var(--si-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .si-documentation *,
+  .si-documentation *::before {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .si-documentation {
+    padding: 32px 0 60px;
+    gap: 18px;
+  }
+
+  .si-card,
+  .si-control {
+    border-radius: 18px;
+  }
+
+  .si-preview {
+    min-height: 350px;
+    padding: 35px 25px;
+  }
+
+  .si-control {
+    padding: 20px;
+  }
+
+  .si-card pre {
+    padding: 20px;
+  }
+
+  .si-card code {
+    font-size: 12px;
+  }
+
+  .si-responsive-info {
+    padding: 24px 20px 8px;
+  }
+
+  .si-responsive-info h3 {
+    font-size: 16px;
+  }
+
+  .si-responsive-info p,
+  .si-description {
+    font-size: 12px;
+  }
+
+  .si-example {
+    margin: 14px;
+    border-radius: 14px;
+  }
+
+  .si-example pre {
+    padding: 18px;
+  }
+
+  .si-example code {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .si-documentation {
+    padding: 20px 0 45px;
+    gap: 14px;
+  }
+
+  .si-card,
+  .si-control {
+    border-radius: 16px;
+  }
+
+  .si-header {
+    min-height: 54px;
+    padding: 0 12px 0 16px;
+    gap: 8px;
+  }
+
+  .si-header span {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .si-header button {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 10px;
+  }
+
+  .si-preview {
+    min-height: 280px;
+    padding: 25px 12px;
+  }
+
+  /* El tamaño elegido puede ser grande, pero la vista previa
+     no puede pasar del espacio disponible en el celular. */
+  .si-preview > * {
+    width: auto;
+    height: auto;
+    max-width: 85%;
+    max-height: 85%;
+  }
+
+  .si-control {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .si-control h3 {
+    font-size: 11px;
+  }
+
+  .si-control-title span {
+    font-size: 10px;
+  }
+
+  .si-buttons {
+    gap: 8px;
+  }
+
+  .si-buttons > button {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 11px;
+  }
+
+  .si-color {
+    flex: 1 1 100%;
+    min-height: 42px;
+  }
+
+  .si-card pre {
+    padding: 16px;
+  }
+
+  .si-card code {
+    font-size: 11px;
+  }
+
+  .si-responsive-info {
+    padding: 20px 16px 8px;
+  }
+
+  .si-responsive-info h3 {
+    font-size: 15px;
+  }
+
+  .si-responsive-info p,
+  .si-description {
+    font-size: 11.5px;
+  }
+
+  .si-example {
+    margin: 10px;
+    border-radius: 12px;
+  }
+
+  .si-example .si-header {
+    min-height: 50px;
+    padding: 0 10px 0 14px;
+  }
+
+  .si-example pre {
+    padding: 14px;
+  }
+
+  .si-example code {
+    font-size: 10px;
+  }
+
+  .si-description {
+    padding: 14px 16px 18px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .si-preview {
+    min-height: 245px;
+    padding: 20px 10px;
+  }
+
+  .si-preview > * {
+    max-width: 82%;
+    max-height: 82%;
+  }
+
+  .si-header span {
+    font-size: 9px;
+  }
+
+  .si-card code,
+  .si-example code {
+    font-size: 10px;
+  }
+}

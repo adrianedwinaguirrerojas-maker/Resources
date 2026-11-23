@@ -1,0 +1,1014 @@
+ @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   SOCIAL ICONS — DESIGN SYSTEM
+========================================= */
+
+.socialicons-page {
+  --color-1: #F8FAFC;
+  --color-2: #E2E8F0;
+  --color-3: #3B82F6;
+  --color-4: #1E40AF;
+  --color-5: #0F172A;
+
+  --social-ink: var(--color-5);
+  --social-blue: var(--color-3);
+  --social-navy: var(--color-4);
+  --social-muted: #64748B;
+  --social-border: var(--color-2);
+  --social-paper: #FFFFFF;
+  --social-background: var(--color-1);
+  --social-soft: #EFF6FF;
+  --social-soft-blue: #DBEAFE;
+  --social-radius: 16px;
+
+  min-height: 100vh;
+  color: var(--social-ink);
+  background: var(--social-background);
+  font-family: "Manrope", sans-serif;
+  animation: social-page-enter 0.6s ease both;
+}
+
+.socialicons-page *,
+.socialicons-page *::before,
+.socialicons-page *::after {
+  box-sizing: border-box;
+}
+
+.socialicons-page button,
+.socialicons-page input {
+  font: inherit;
+}
+
+.socialicons-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.socialicons-page .content {
+  min-width: 0;
+  padding: 38px 42px 28px;
+  overflow: hidden;
+}
+
+.socialicons-page .content h1,
+.socialicons-page .content h2,
+.socialicons-page .content h3,
+.socialicons-page .content p {
+  margin-top: 0;
+}
+
+/* =========================================
+   PAGE ENTRANCE ANIMATION
+========================================= */
+
+@keyframes social-page-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes social-rise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes social-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes social-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.socialicons-page .content > h1,
+.socialicons-page .content > p,
+.socialicons-categories,
+.socialicons-search,
+.socialicons-grid {
+  animation: social-rise 0.55s ease both;
+}
+
+.socialicons-page .content > p {
+  animation-delay: 0.06s;
+}
+
+.socialicons-categories {
+  animation-delay: 0.12s;
+}
+
+.socialicons-search {
+  animation-delay: 0.18s;
+}
+
+.socialicons-grid {
+  animation-delay: 0.22s;
+}
+
+/* =========================================
+   HERO / PAGE TITLE
+========================================= */
+
+.socialicons-page .content > h1:first-child {
+  position: relative;
+  margin-bottom: 13px;
+  color: var(--color-5);
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.1;
+}
+
+.socialicons-page .content > h1:first-child::after {
+  display: block;
+  width: 54px;
+  height: 4px;
+  margin-top: 17px;
+  border-radius: 10px;
+  background: var(--color-3);
+  content: "";
+}
+
+.socialicons-page .content > p {
+  max-width: 600px;
+  margin-bottom: 30px;
+  color: var(--social-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   CATEGORIES
+========================================= */
+
+.socialicons-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 18px;
+  border: 1px solid var(--social-border);
+  border-radius: var(--social-radius);
+  background: var(--social-paper);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.025);
+}
+
+.socialicons-categories button {
+  display: inline-flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #F1F5F9;
+  color: var(--social-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.socialicons-categories button:hover {
+  transform: translateY(-2px);
+  border-color: #93C5FD;
+  background: var(--social-soft-blue);
+  color: var(--social-navy);
+}
+
+.socialicons-categories button:active {
+  transform: scale(0.97);
+}
+
+.socialicons-categories button.active {
+  border-color: var(--color-4);
+  background: var(--color-4);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(30, 64, 175, 0.15);
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.socialicons-search {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: 24px;
+}
+
+.socialicons-search::before {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 14px;
+  height: 14px;
+  border: 1.7px solid #64748B;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: translateY(-60%);
+}
+
+.socialicons-search::after {
+  position: absolute;
+  top: 25px;
+  left: 28px;
+  width: 7px;
+  height: 1.7px;
+  border-radius: 2px;
+  background: #64748B;
+  content: "";
+  pointer-events: none;
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.socialicons-search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px 0 43px;
+  border: 1px solid var(--social-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--social-paper);
+  color: var(--social-ink);
+  font-size: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.socialicons-search input::placeholder {
+  color: #94A3B8;
+}
+
+.socialicons-search input:focus {
+  border-color: var(--color-3);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.11);
+}
+
+/* =========================================
+   ICON GRID
+========================================= */
+
+.socialicons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  align-items: stretch;
+  gap: 13px;
+  width: 100%;
+}
+
+.socialicons-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 155px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 20px 12px 17px;
+  overflow: hidden;
+  border: 1px solid var(--social-border);
+  border-radius: 13px;
+  background: var(--social-paper);
+  color: var(--social-ink);
+  cursor: pointer;
+  animation: social-card-enter 0.45s ease both;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.socialicons-card::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(59, 130, 246, 0.08),
+    transparent 65%
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.socialicons-card:hover {
+  transform: translateY(-5px);
+  border-color: #93C5FD;
+  background: #FFFFFF;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.075);
+}
+
+.socialicons-card:hover::before {
+  opacity: 1;
+}
+
+.socialicons-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.socialicons-card-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #EFF3F8;
+  border-radius: 19px;
+  background: #F8FAFC;
+  color: var(--social-navy);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.socialicons-card:hover .socialicons-card-icon {
+  transform: translateY(-3px) scale(1.04);
+  border-color: #BFDBFE;
+  background: var(--social-soft-blue);
+  box-shadow: 0 7px 18px rgba(59, 130, 246, 0.08);
+}
+
+.socialicons-card-icon svg {
+  display: block;
+  width: 42px;
+  height: 42px;
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.socialicons-card:hover .socialicons-card-icon svg {
+  transform: scale(1.06);
+}
+
+.socialicons-card > span:last-child {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--color-5);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  transition: color 0.25s ease;
+}
+
+.socialicons-card:hover > span:last-child {
+  color: var(--color-4);
+}
+
+/* =========================================
+   EMPTY SEARCH RESULT
+========================================= */
+
+.socialicons-grid > p {
+  display: flex;
+  grid-column: 1 / -1;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 28px;
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--social-radius);
+  background: #FFFFFF;
+  color: var(--social-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* =========================================
+   ICON DETAIL
+========================================= */
+
+.socialicons-back {
+  display: inline-flex;
+  min-height: 41px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 0 15px;
+  border: 1px solid var(--social-border);
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: var(--social-navy);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.socialicons-back:hover {
+  transform: translateX(-3px);
+  border-color: #93C5FD;
+  background: var(--social-soft);
+}
+
+.socialicons-page .content > h1:not(:first-child) {
+  margin-bottom: 25px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--social-border);
+  color: var(--color-5);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  animation: social-rise 0.45s ease both;
+}
+
+/* Documentation component from the page package */
+.socialicons-page .content > :not(h1):not(p):not(button):not(.socialicons-categories):not(.socialicons-search):not(.socialicons-grid) {
+  max-width: 100%;
+}
+
+.socialicons-page .content > div:has(> .socialicons-back) {
+  min-width: 0;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.socialicons-page button:focus-visible,
+.socialicons-page input:focus-visible {
+  outline: 2px solid var(--color-3);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialicons-page,
+  .socialicons-page *,
+  .socialicons-page *::before,
+  .socialicons-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .socialicons-page .content {
+    padding: 30px 26px;
+  }
+
+  .socialicons-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 11px;
+  }
+
+  .socialicons-card {
+    min-height: 148px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .socialicons-page .content {
+    padding: 23px 15px 28px;
+  }
+
+  .socialicons-page .content > h1:first-child {
+    font-size: 38px;
+  }
+
+  .socialicons-page .content > p {
+    margin-bottom: 23px;
+    font-size: 12px;
+  }
+
+  .socialicons-categories {
+    gap: 7px;
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .socialicons-categories button {
+    min-height: 35px;
+    padding: 0 11px;
+    font-size: 10px;
+  }
+
+  .socialicons-search {
+    max-width: none;
+    margin-bottom: 19px;
+  }
+
+  .socialicons-search input {
+    height: 44px;
+  }
+
+  .socialicons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .socialicons-card {
+    min-height: 143px;
+    gap: 13px;
+    padding: 15px 9px;
+    border-radius: 11px;
+  }
+
+  .socialicons-card-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 16px;
+  }
+
+  .socialicons-card-icon svg {
+    width: 37px;
+    height: 37px;
+  }
+
+  .socialicons-card > span:last-child {
+    font-size: 10px;
+  }
+
+  .socialicons-back {
+    margin-bottom: 23px;
+    font-size: 11px;
+  }
+
+  .socialicons-page .content > h1:not(:first-child) {
+    font-size: 32px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .socialicons-page .content {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .socialicons-page .content > h1:first-child {
+    font-size: 33px;
+  }
+
+  .socialicons-categories {
+    padding: 11px;
+  }
+
+  .socialicons-categories button {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .socialicons-grid {
+    gap: 8px;
+  }
+
+  .socialicons-card {
+    min-height: 132px;
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .socialicons-card-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .socialicons-card-icon svg {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+/* =========================================
+   COMPONENT LIBRARY — HERO
+   Conserva el diseño azul y el Sidebar
+========================================= */
+
+.socialicons-page .socialicons-hero {
+  position: relative;
+  margin-bottom: 36px;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--social-border);
+  animation: social-rise 0.55s ease both;
+}
+
+.socialicons-page .socialicons-hero-top,
+.socialicons-page .socialicons-hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.socialicons-page .socialicons-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--social-navy);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.socialicons-page .socialicons-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--social-blue);
+  box-shadow: 0 0 0 4px var(--social-soft-blue);
+}
+
+.socialicons-page .socialicons-count,
+.socialicons-page .socialicons-hero-index {
+  color: var(--social-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.socialicons-page .socialicons-hero h1 {
+  margin: 38px 0 17px;
+  color: var(--color-5);
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 1.05;
+}
+
+.socialicons-page .socialicons-hero h1 span {
+  color: var(--color-3);
+}
+
+.socialicons-page .socialicons-hero-description {
+  max-width: 590px;
+  margin-bottom: 27px;
+  color: var(--social-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.socialicons-page .socialicons-hero-bottom {
+  padding-top: 17px;
+  border-top: 1px solid #EAF0F7;
+}
+
+.socialicons-page .socialicons-hero-note {
+  color: var(--social-muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   COLLECTION HEADING
+========================================= */
+
+.socialicons-page .socialicons-library {
+  min-width: 0;
+  animation: social-rise 0.6s 0.08s ease both;
+}
+
+.socialicons-page .socialicons-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.socialicons-page .socialicons-section-label {
+  color: var(--social-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.socialicons-page .socialicons-section-heading h2 {
+  margin: 9px 0;
+  color: var(--social-ink);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.socialicons-page .socialicons-section-heading p {
+  max-width: 550px;
+  margin-bottom: 0;
+  color: var(--social-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.socialicons-page .socialicons-results {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--social-border);
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: var(--social-navy);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================================
+   TOOLBAR — CATEGORY + SEARCH
+========================================= */
+
+.socialicons-page .socialicons-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.socialicons-page .socialicons-toolbar .socialicons-categories {
+  margin-bottom: 0;
+}
+
+.socialicons-page .socialicons-toolbar .socialicons-search {
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.socialicons-page .socialicons-search-shortcut {
+  display: flex;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  border: 1px solid var(--social-border);
+  border-radius: 6px;
+  color: var(--social-muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   CARDS — EXTRA INFORMATION
+========================================= */
+
+.socialicons-page .socialicons-card-top {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.socialicons-page .socialicons-card-index {
+  color: #94A3B8;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.socialicons-page .socialicons-card-arrow {
+  color: var(--social-blue);
+  font-size: 16px;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.socialicons-page .socialicons-card:hover .socialicons-card-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.socialicons-page .socialicons-card-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #EFF3F8;
+}
+
+.socialicons-page .socialicons-card-bottom > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-5);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.socialicons-page .socialicons-card-type {
+  flex-shrink: 0;
+  color: var(--social-blue);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.socialicons-page .socialicons-card:focus-visible {
+  outline: 2px solid var(--social-blue);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.socialicons-page .socialicons-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--social-radius);
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.socialicons-page .socialicons-empty-mark {
+  color: var(--social-blue);
+  font-size: 30px;
+}
+
+.socialicons-page .socialicons-empty h3 {
+  margin: 12px 0 7px;
+  color: var(--social-ink);
+  font-size: 17px;
+}
+
+.socialicons-page .socialicons-empty p {
+  max-width: 350px;
+  margin-bottom: 0;
+  color: var(--social-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   LIBRARY FOOTER
+========================================= */
+
+.socialicons-page .socialicons-library-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--social-border);
+  color: var(--social-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================
+   RESPONSIVE — SIDEBAR PRESERVADO
+========================================= */
+
+@media (max-width: 1024px) {
+  .socialicons-page .content {
+    padding: 30px 26px;
+  }
+
+  .socialicons-page .socialicons-hero {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .socialicons-page .content {
+    padding: 23px 15px 28px;
+  }
+
+  .socialicons-page .socialicons-hero h1 {
+    margin-top: 30px;
+    font-size: clamp(42px, 11vw, 58px);
+  }
+
+  .socialicons-page .socialicons-hero-description {
+    font-size: 12px;
+  }
+
+  .socialicons-page .socialicons-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .socialicons-page .socialicons-hero-top {
+    align-items: flex-start;
+  }
+
+  .socialicons-page .socialicons-count {
+    text-align: right;
+  }
+
+  .socialicons-page .socialicons-hero-bottom {
+    align-items: flex-start;
+  }
+
+  .socialicons-page .socialicons-library-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   FIX: ELIMINAR PARPADEO DE LA PÁGINA
+========================================= */
+
+.socialicons-page {
+  animation: none !important;
+}
+
+.socialicons-page .content > h1,
+.socialicons-page .content > p,
+.socialicons-page .socialicons-hero,
+.socialicons-page .socialicons-library,
+.socialicons-page .socialicons-categories,
+.socialicons-page .socialicons-search,
+.socialicons-page .socialicons-grid,
+.socialicons-page .socialicons-card,
+.socialicons-page .content > h1:not(:first-child) {
+  animation: none !important;
+}
+
+/* Evita que el icono parezca apagarse y encenderse */
+.socialicons-page .socialicons-card-icon,
+.socialicons-page .socialicons-card-icon svg {
+  opacity: 1;
+}
+
+/* Conserva los efectos al pasar el cursor */
+.socialicons-page .socialicons-card:hover {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}

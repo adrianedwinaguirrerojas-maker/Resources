@@ -1,0 +1,269 @@
+/* Extras de la documentación de loaders (el resto de clases mp-* viene de shaderDocumentation.css) */
+
+/* ---------- campos de texto ---------- */
+
+.lf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--mp-gray-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lf-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--mp-border);
+  border-radius: 14px;
+  background: var(--mp-white);
+  color: var(--mp-black);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.lf-field input:hover {
+  border-color: #d4d4e2;
+}
+
+.lf-field input:focus {
+  outline: none;
+  border-color: var(--mp-accent-2);
+  box-shadow: 0 0 0 4px var(--mp-accent-soft);
+}
+
+/* ---------- botón para cerrar la pantalla completa ---------- */
+
+.lf-close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 10000;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 100px;
+  background: rgba(10, 10, 15, 0.65);
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lf-close:hover {
+  background: rgba(10, 10, 15, 0.9);
+  transform: translateY(-2px);
+}
+
+/* ---------- galería ---------- */
+
+.lf-gallery {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  font-family: "Manrope", sans-serif;
+}
+
+.lf-gallery,
+.lf-gallery * {
+  box-sizing: border-box;
+}
+
+.lf-gallery__nav {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: #0d0d14;
+  color: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.lf-gallery__heading {
+  padding: 0 4px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lf-gallery__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lf-gallery__label {
+  padding: 0 4px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lf-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lf-thumb__img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3.6 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #14141c center / cover no-repeat;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lf-thumb__img b {
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.lf-thumb__img i {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.lf-thumb__name {
+  padding: 0 4px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.lf-thumb:hover .lf-thumb__img {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.lf-thumb.is-active .lf-thumb__img {
+  border-color: #5b6dff;
+  box-shadow: 0 0 0 2px rgba(91, 109, 255, 0.35);
+}
+
+.lf-thumb.is-active .lf-thumb__name {
+  color: #ffffff;
+}
+
+.lf-thumb:focus-visible .lf-thumb__img {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .lf-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lf-gallery__nav {
+    position: static;
+    max-height: none;
+  }
+
+  .lf-gallery__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .lf-gallery__label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ACCORDION */
+.mp-card details,
+details.mp-card {
+  overflow: hidden;
+}
+
+.mp-card summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.mp-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.mp-card summary::after {
+  content: "＋";
+  margin-left: auto;
+  font-size: 18px;
+  opacity: 0.6;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.mp-card details[open] summary::after,
+details.mp-card[open] summary::after {
+  content: "－";
+  opacity: 1;
+}
+
+.mp-card details > pre,
+details.mp-card > pre {
+  animation: accordionReveal 0.25s ease;
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

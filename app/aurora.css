@@ -1,0 +1,952 @@
+/* =====================================================
+   PALETTE — Navy (default) and Light
+===================================================== */
+
+.app {
+  --bg: #040a1c;
+  --bg-2: #0a1530;
+  --ink: #f4f7ff;
+  --ink-dim: rgba(244, 247, 255, 0.62);
+  --line: rgba(244, 247, 255, 0.14);
+  --ghost: rgba(244, 247, 255, 0.07);
+  --accent: #3b6bff;
+  --accent-2: #8fb0ff;
+  --pill-bg: #f4f7ff;
+  --pill-ink: #040a1c;
+  --glow-a: rgba(59, 107, 255, 0.95);
+  --glow-b: rgba(143, 176, 255, 0.85);
+  --glow-c: rgba(10, 30, 120, 0.9);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* Light theme */
+
+:root[data-theme="light"] .app {
+  --bg: #f6f8fc;
+  --bg-2: #e8edf8;
+  --ink: #060d24;
+  --ink-dim: rgba(6, 13, 36, 0.62);
+  --line: rgba(6, 13, 36, 0.14);
+  --ghost: rgba(6, 13, 36, 0.08);
+  --accent: #1a3fd1;
+  --accent-2: #3d5fe0;
+  --pill-bg: #060d24;
+  --pill-ink: #f6f8fc;
+  --glow-a: rgba(26, 63, 209, 0.6);
+  --glow-b: rgba(109, 140, 255, 0.6);
+  --glow-c: rgba(180, 200, 255, 0.8);
+}
+
+/* Body theme */
+
+body.home-active {
+  background: #040a1c;
+}
+
+:root[data-theme="light"] body.home-active {
+  background: #f6f8fc;
+}
+
+/* =====================================================
+   RESET
+   :where() keeps these at zero specificity, so classes
+   like .pill-solid can set their own color / background.
+   (Before, `.app a { color: inherit }` was overriding the
+   button text, which is why the buttons looked empty.)
+===================================================== */
+
+.app *,
+.app *::before,
+.app *::after {
+  box-sizing: border-box;
+}
+
+.app :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.app :where(button:focus-visible, a:focus-visible) {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 5px;
+}
+
+.app :where(h1, h2, p, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.app :where(img, svg) {
+  max-width: 100%;
+}
+
+.app main {
+  width: 100%;
+  overflow: clip;
+}
+
+/* Grain texture */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.loader-content {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+
+  width: min(320px, 70vw);
+}
+
+.loader-mark {
+  display: block;
+}
+
+.loader-brand {
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  font-weight: 600;
+}
+
+.loader-bar {
+  width: 100%;
+  height: 2px;
+
+  overflow: hidden;
+  background: var(--line);
+}
+
+.loader-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  background: var(--ink);
+
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.loader-percent {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+
+  width: 100%;
+  padding: 22px clamp(20px, 4vw, 56px);
+
+  transition:
+    transform 0.5s cubic-bezier(0.7, 0, 0.2, 1),
+    background 0.4s ease,
+    backdrop-filter 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.nav-solid {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-hidden {
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.nav-mark {
+  display: block;
+  flex: none;
+}
+
+.nav-name {
+  display: block;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 38px);
+
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+}
+
+.nav-links button,
+.nav-links a {
+  transition: color 0.25s ease;
+}
+
+.nav-links button:hover,
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  font-size: 0.72rem;
+}
+
+.theme-toggle button {
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  color: var(--ink-dim);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.theme-toggle button.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* =====================================================
+   PILL BUTTONS
+===================================================== */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+}
+
+.pill-lg {
+  padding: 15px 30px;
+  font-size: 0.92rem;
+}
+
+.pill-solid {
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+}
+
+.pill-solid:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.pill-ghost {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.pill-ghost:hover {
+  border-color: var(--ink);
+}
+
+/* =====================================================
+   PART 1 — HERO
+===================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 120px clamp(20px, 4vw, 56px) 130px;
+
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 26px;
+
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+/* ---------- Light arcs ----------
+   Centered with margin (not transform) so GSAP's own
+   transform never fights the CSS one.                   */
+
+.glow {
+  --gw: 150vw;
+  --gh: 70vw;
+
+  position: absolute;
+  left: 50%;
+
+  width: var(--gw);
+  height: var(--gh);
+  margin-left: calc(var(--gw) / -2);
+
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow-top {
+  position: absolute;
+  top: calc(var(--gh) * -0.83);
+
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    var(--glow-b) 0%,
+    var(--glow-a) 28%,
+    var(--glow-c) 58%,
+    transparent 72%
+  );
+
+  box-shadow: 0 30px 120px -10px var(--glow-a);
+}
+
+/* Bottom arc: more of it is visible now, and it has a bright rim,
+   so it no longer fades into the background.                      */
+.glow-bottom {
+  bottom: calc(var(--gh) * -0.78);
+
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--glow-b) 0%,
+    var(--glow-a) 26%,
+    var(--glow-c) 56%,
+    transparent 74%
+  );
+
+  box-shadow:
+    inset 0 12px 40px -8px var(--glow-b),
+    0 -30px 120px -10px var(--glow-a);
+}
+
+/* Hero badge */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+
+  font-size: 0.78rem;
+}
+
+.badge b {
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  background: var(--accent);
+  color: #fff;
+
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+/* Hero typography */
+
+.hero-title {
+  max-width: 100%;
+
+  font-size: clamp(2.4rem, 6.2vw, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+/* extra bottom padding so descenders (g, y, p) are not clipped */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-sub {
+  max-width: 560px;
+
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+
+  color: var(--ink-dim);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* =====================================================
+   MARQUEE
+   (no more outlined text: the stroke exposed the
+   overlapping contours of the variable font)
+===================================================== */
+
+.marquee {
+  position: relative;
+  width: 100%;
+
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+
+  padding: 26px 0;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+  gap: 56px;
+
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+
+  will-change: transform;
+}
+
+.marquee-track span:nth-child(even) {
+  color: var(--ink);
+  opacity: 0.28;
+}
+
+/* =====================================================
+   PART 2 — CATALOG
+===================================================== */
+
+.catalog-sec {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 6vw, 96px);
+
+  width: 100%;
+  padding: clamp(80px, 12vw, 160px) clamp(20px, 4vw, 56px);
+}
+
+.catalog-head {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: var(--accent-2);
+}
+
+.catalog-head h2,
+.contribute h2 {
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.catalog-head p {
+  max-width: 380px;
+
+  color: var(--ink-dim);
+  line-height: 1.7;
+}
+
+.catalog {
+  min-width: 0;
+  list-style: none;
+}
+
+.catalog li {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+
+  padding: 26px 0;
+
+  cursor: default;
+
+  transition: padding 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.catalog li:hover {
+  padding-left: 14px;
+}
+
+.row-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 1px;
+  background: var(--line);
+
+  transform-origin: left center;
+}
+
+.row-n {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.row-name {
+  min-width: 0;
+
+  font-size: clamp(1.2rem, 2.3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+
+  transition: color 0.3s ease;
+}
+
+.catalog li:hover .row-name {
+  color: var(--accent-2);
+}
+
+.row-desc {
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  text-align: right;
+}
+
+/* =====================================================
+   PART 3 — CONTRIBUTE
+===================================================== */
+
+.contribute {
+  position: relative;
+
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 28px;
+
+  width: 100%;
+  padding: clamp(90px, 14vw, 190px) clamp(20px, 4vw, 56px);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--accent) 38%, transparent),
+      transparent 65%
+    ),
+    var(--bg-2);
+
+  border-top: 1px solid var(--line);
+}
+
+.contribute h2 {
+  max-width: 900px;
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+}
+
+.contribute .word {
+  display: inline-block;
+}
+
+.contribute p {
+  max-width: 520px;
+
+  color: var(--ink-dim);
+  line-height: 1.7;
+}
+
+/* =====================================================
+   FOOTER
+   Big word is now a soft solid fill instead of an outline,
+   so the overlapping letter contours are gone. It also
+   fits the screen width (it was cut off on the right).
+===================================================== */
+
+.foot {
+  position: relative;
+
+  width: 100%;
+  padding: 40px clamp(20px, 4vw, 56px) 28px;
+
+  overflow: hidden;
+}
+
+.foot-word {
+  width: 100%;
+
+  font-size: 14vw;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  text-align: center;
+
+  color: var(--ghost);
+
+  user-select: none;
+  white-space: nowrap;
+}
+
+.foot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-top: 22px;
+
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: var(--ink-dim);
+}
+
+/* =====================================================
+   RESPONSIVE — TABLETS
+===================================================== */
+
+@media (max-width: 900px) {
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .catalog-sec {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-head {
+    position: static;
+  }
+
+  .row-desc {
+    display: none;
+  }
+
+  .catalog li {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .glow {
+    --gw: 180vw;
+    --gh: 90vw;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+  /* let the title wrap on small screens */
+  .hero-line > span {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    padding: 16px 20px;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-right > .pill {
+    padding: 10px 16px;
+    font-size: 0.78rem;
+  }
+
+  .theme-toggle {
+    display: none;
+  }
+
+  .hero {
+    padding: 110px 20px 110px;
+  }
+
+  .hero-inner {
+    gap: 22px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+  }
+
+  .hero-sub {
+    max-width: 340px;
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .hero-actions .pill {
+    width: min(100%, 280px);
+  }
+
+  .glow {
+    --gw: 220vw;
+    --gh: 110vw;
+  }
+
+  .marquee {
+    padding: 20px 0;
+  }
+
+  .marquee-track {
+    gap: 32px;
+  }
+
+  .catalog-sec {
+    padding: 85px 20px;
+    gap: 44px;
+  }
+
+  .catalog-head h2 {
+    font-size: clamp(2.3rem, 10vw, 3.5rem);
+  }
+
+  .catalog li {
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .row-name {
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+  }
+
+  .contribute {
+    padding: 100px 20px;
+  }
+
+  .contribute h2 {
+    font-size: clamp(2.4rem, 10vw, 3.8rem);
+  }
+
+  .contribute p {
+    font-size: 0.94rem;
+  }
+
+  .foot {
+    padding: 36px 20px 24px;
+  }
+
+  .foot-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+
+    font-size: 0.65rem;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+  .nav-brand svg {
+    max-width: 30px;
+  }
+
+  .nav-right > .pill {
+    padding: 9px 12px;
+    font-size: 0.72rem;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+  }
+
+  .catalog li {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *::before,
+  .app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .pill:hover {
+    transform: none;
+  }
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.github-link svg {
+  flex-shrink: 0;
+}

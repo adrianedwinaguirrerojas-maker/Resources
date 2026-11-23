@@ -1,0 +1,217 @@
+================================================================================
+DOCUMENTACIÓN COMPLETA DEL PROYECTO: RESOURCES / LIBRERÍA "page"
+Guía clara para desarrolladores Junior y Senior (basada al 100% en los ZIPs)
+================================================================================
+
+1. ¿QUÉ ES ESTE PROYECTO Y CÓMO ESTÁ DIVIDIDO?
+--------------------------------------------------------------------------------
+Este proyecto es una librería de recursos y componentes visuales para React
+llamada "page" (v1.0.0) junto con su aplicación web de galería/documentación
+en Next.js ("Resources").
+
+Para que tanto un Junior como un Senior lo entiendan rápido, el proyecto funciona
+como una fábrica con dos partes conectadas:
+  A) LA FÁBRICA (carpeta src/ + configuraciones en asencial/):
+     Aquí viven todos los componentes reutilizables (iconos, banderas, mapas,
+     fondos animados, filtros de imagen, cargadores, componentes UI y plantillas).
+     Se empaquetan usando `tsup` en un paquete llamado `page` (page-1.0.0.tgz).
+
+  B) LA TIENDA / GALERÍA WEB (carpeta app/ + public/):
+     Es una aplicación web construida con Next.js (App Router) que importa la
+     librería compilada `page` y muestra cada familia de componentes en su
+     propia página (/pagina-1 hasta /pagina-14) con ejemplos visuales,
+     documentación y código listo para copiar.
+
+  C) LA HERRAMIENTA DE EXPORTACIÓN (carpeta scripts/):
+     Permite a cualquier colaborador empaquetar en un `.zip` aislado únicamente
+     una familia de componentes (por ejemplo, solo las banderas o solo los fondos)
+     con sus dependencias exactas, sin tener que descargar todo el proyecto.
+
+
+2. ESTRUCTURA REAL DE LOS 5 ARCHIVOS ZIP
+--------------------------------------------------------------------------------
+1) asencial.zip (Configuración raíz y empaquetado de la librería)
+   - package.json         -> Define el paquete "page" (v1.0.0), sus scripts y
+                             dependencias (d3-geo, d3-selection, d3-zoom, gsap,
+                             lenis, motion, topojson-client, tsup, typescript).
+   - tsconfig.json        -> Configura TypeScript (target ES2017, jsx: react-jsx,
+                             alias "@/*" apuntando a "./src/*", salida en "dist").
+   - tsup.config.ts       -> Configura el empaquetador `tsup` desde "src/index.ts"
+                             generando formatos ESM y CommonJS + tipos (.d.ts),
+                             dejando "react" y "react-dom" como externos.
+   - global.d.ts          -> Declaraciones de módulos para importar archivos
+                             .css, .scss, .sass, .module.css y .module.scss.
+   - arreglar-imports.js  -> Script utilitario en Node.js que revisa y corrige
+                             importaciones/exportaciones en `src/brand-icon.tsx`
+                             y `src/index.ts` cuando los nombres de archivo de
+                             marcas difieren (ej. default vs named export).
+   - Actualizar.txt       -> Recordatorio de los 3 comandos para actualizar la
+                             librería local:
+                               1. npm run build
+                               2. npm pack
+                               3. npm install "../page/page-1.0.0.tgz"
+   - page-1.0.0.tgz       -> El paquete ya compilado y empaquetado de la librería.
+   - copiarsvgDocmento.txt-> Notas/utilidades de apoyo en la carpeta asencial.
+
+2) src.zip (El código fuente de la librería - 3,961 entradas)
+   Contiene el punto de entrada `src/index.ts` (que reexporta toda la librería
+   e importa estilos base), componentes raíz (`AnimatedSvg.tsx`, `SvgWrapper.tsx`,
+   `GlowSvg.tsx`, `Loader.tsx`, `ShaderGallery.tsx`, `IconsSection.tsx`, etc.),
+   páginas de documentación interna (`*Documentation.tsx`) y 10 carpetas principales:
+   - src/Flags/                     -> Banderas SVG organizadas por continente/región
+                                       en dos proporciones: 1x1 y 4x3.
+   - src/backgrounds/               -> Fondos animados WebGL divididos en:
+                                       * fluid/  (BackgroundBlobs, BackgroundInk, BackgroundMesh)
+                                       * lines/  (BackgroundGrid, BackgroundRings, BackgroundTopo, BackgroundWaves)
+                                       * points/ (BackgroundCells, BackgroundDots, BackgroundStars)
+                                       * Incluye BaseBackground.tsx, glUtil.ts, catalog.ts y galería.
+   - src/brand-icons/               -> Logotipos de marcas en TSX organizados por categorías:
+                                       automotriz, comida-bebida, compras, desarrollo,
+                                       diseno-creatividad, entretenimiento, hardware,
+                                       inteligencia-artificial, moda-deportes,
+                                       navegadores, pagos, redes-sociales y software.
+   - src/components/                -> Contiene:
+                                       * loaders/   (pantallas de carga 0-100%: fluid, energy, pattern)
+                                       * shaders/   (filtros/shaders WebGL: color, blur, distortion)
+                                       * templates/ (6 plantillas web completas: noir, nova,
+                                                     verdant, magnus, studio, monochrome)
+                                       * ui/        (componentes de interfaz + docs/UiDocumentation.tsx)
+                                       * button/ y select/ (controles de interfaz)
+   - src/file-icons/                -> 62 íconos de tipos de archivo organizados en:
+                                       documents, spreadsheets, presentations, images,
+                                       audio, video, archives, code, design y other.
+   - src/file-icon-documentation/   -> Componentes auxiliares de documentación de file-icons.
+   - src/icons/                     -> Íconos de interfaz (estáticos y subcarpeta `animated/`).
+                                       Incluye licencias de terceros (Ant Design Icons,
+                                       Lucide, Feather, Hugeicons).
+   - src/maps/                      -> Mapas geográficos (mundo, regiones, globos) basados
+                                       en react-simple-maps / d3-geo / topojson-client.
+   - src/social-icons/              -> Íconos de redes sociales y mensajería.
+   - src/styles/                    -> Hojas de estilo globales y por módulo (theme.css,
+                                       base.css, actions.css, inputs.css, etc.).
+
+3) app.zip (La aplicación web en Next.js - 57 entradas)
+   - app/page.tsx         -> Página de inicio ("Resources") con pantalla de carga
+                             animada con GSAP, scroll suave con Lenis, cambio de
+                             tema ("navy" y "light"), marquesina infinita, lista
+                             de las 11 categorías del catálogo y sección GitHub.
+   - app/layout.tsx       -> Layout raíz de Next.js con fuentes Geist y Geist_Mono.
+   - app/components/      -> Componentes propios de la web:
+                             * Sidebar.tsx (menú lateral de navegación entre páginas)
+                             * HeroScene.tsx, Logo.tsx, SmoothScroll.tsx, Art.tsx
+   - Rutas de la web (Mapeo exacto entre menú, ruta y familia de src/):
+     * /          -> Página principal (Home / Landing)
+     * /pagina-1  -> GitHub (información/enlace al repositorio)
+     * /pagina-2  -> Components (Componentes UI: botones, campos, tablas, etc.)
+     * /pagina-3  -> Icons (Íconos de interfaz con y sin animación)
+     * /pagina-4  -> File Icons (Íconos de tipos de archivo)
+     * /pagina-5  -> Flags (Banderas SVG 1x1 y 4x3 por continente)
+     * /pagina-7  -> HTML, CSS and JavaScript Pages / Web Templates (Plantillas web)
+     * /pagina-9  -> Social Media Icons (Íconos de redes sociales)
+     * /pagina-10 -> Brands (Logotipos de marcas por categoría)
+     * /pagina-11 -> World (Mapas y globos geográficos)
+     * /pagina-12 -> Image Filters (Shaders WebGL: color, blur, distortion)
+     * /pagina-13 -> Upload (Loaders / Pantallas de carga 0-100%)
+     * /pagina-14 -> Backgrounds (Fondos animados WebGL)
+     (Nota: en el ZIP no existen carpetas pagina-6 ni pagina-8).
+
+4) public.zip (Archivos estáticos públicos)
+   - public/img.jpg       -> Imagen estática pública (359,501 bytes).
+
+5) scripts.zip (Herramienta CLI para exportar componentes aislados)
+   - scripts/export-component.mjs -> Script en Node 18+ (sin dependencias externas)
+                                     que analiza `import` relativos y `@import` CSS
+                                     de forma transitiva y genera un `.zip` listo
+                                     para compartir con un contribuyente.
+   - scripts/components.config.mjs-> Catálogo que define las 11 familias exportables,
+                                     sus alias en español/inglés, rutas y archivos semilla.
+   - scripts/README.md            -> Manual técnico de uso de `export-component`.
+
+
+3. GUÍA PASO A PASO PARA DESARROLLADORES JUNIOR (¿CÓMO TRABAJAR AQUÍ?)
+--------------------------------------------------------------------------------
+Si acabas de entrar al proyecto, sigue estas reglas sencillas para no romper nada:
+
+1) Entiende dónde va cada cosa:
+   - Si vas a crear o arreglar un icono, bandera, fondo o botón reutilizable:
+     trabaja dentro de `src/`.
+   - Si vas a cambiar cómo se ve la página web o el menú lateral:
+     trabaja dentro de `app/`.
+
+2) Cómo usar los componentes en tu código (ejemplos reales del proyecto):
+   - Banderas:
+     Importas la bandera con su proporción `1x1` o `4x3`:
+     `import { FlagMexico4x3, FlagCanada1x1 } from "page";`
+   - Íconos de archivo (File Icons):
+     Puedes importar uno directo o dejar que `FileIcon` elija por extensión:
+     `import { FileIcon } from "page";`
+     `<FileIcon type="xlsx" className="size-12" />`
+     `<FileIcon fileName="informe-final.pdf" className="size-12" />`
+   - Plantillas Web:
+     Existen 6 plantillas: `noir`, `nova`, `verdant`, `magnus` (usa lenis),
+     `studio` y `monochrome`. Cada una tiene sus estilos con prefijo propio
+     (`.tpl-noir`, `.tpl-nova`, etc.) para no chocar con el resto de tu web.
+
+3) ¡MUY IMPORTANTE! ¿Por qué edité algo en `src/` y no se ve en `app/`?
+   Porque `app/` consume la librería compilada (`page-1.0.0.tgz`), NO lee `src/`
+   en vivo a menos que recompiles. Cada vez que modifiques algo dentro de `src/`,
+   debes ejecutar los comandos que están documentados en `asencial/Actualizar.txt`:
+     Paso 1: npm run build   (compila TypeScript y genera la carpeta `dist/`)
+     Paso 2: npm pack        (empaqueta `dist/` en `page-1.0.0.tgz`)
+     Paso 3: npm install "../page/page-1.0.0.tgz" (actualiza el paquete en la app)
+
+4) ¿Cómo exportar solo una parte para trabajar cómodo?
+   Si solo te asignaron trabajar en "banderas" o "fondos", ejecuta:
+     `npm run export:list`         -> para ver qué familias existen.
+     `npm run export banderas`     -> crea `exports/flags.zip` con solo lo necesario.
+
+
+4. GUÍA PARA DESARROLLADORES SENIOR (ARQUITECTURA Y MANTENIMIENTO)
+--------------------------------------------------------------------------------
+1) Empaquetado y Build (`tsup` + `tsconfig.json`):
+   - Entrypoint único: `src/index.ts`.
+   - Salida dual: ESM y CommonJS con declaraciones de tipos (`dts: true`),
+     `splitting: false`, `minify: false` y `sourcemap: true`.
+   - Peer/External dependencies: `react` y `react-dom` están excluidos del bundle.
+   - Dependencias runtime de la librería: `d3-geo` (^3.1.1), `d3-selection` (^3.0.0),
+     `d3-zoom` (^3.0.0), `gsap` (^3.15.1), `lenis` (^1.3.27), `motion` (^14.6.0)
+     y `topojson-client` (^3.1.0).
+
+2) Resolución automática de dependencias (`scripts/export-component.mjs`):
+   - El exportador funciona mediante análisis estático de grafos de importación
+     partiendo de las rutas semilla definidas en `scripts/components.config.mjs`.
+   - Resuelve de forma transitiva `import` relativos en `.ts/.tsx/.js/.jsx` y
+     `@import` en `.css`.
+   - Regenera un `src/index.ts` parcial dentro del ZIP exportado conteniendo
+     únicamente los `export` de los módulos incluidos, manteniendo intacto el
+     resto de rutas relativas para que el entorno del contribuyente compile sin
+     errores de módulos faltantes.
+   - Añade automáticamente el "cascarón" (`shell`: `tsup.config.ts`, `global.d.ts`,
+     `app/layout.tsx`, `app/globals.css`, `app/favicon.ico`) salvo que se pase
+     la bandera `--no-shell`.
+   - Omite archivos `.txt` de notas internas por defecto (excepto `LICENSE*`), a
+     menos que se pase `--include-notes`.
+
+3) Mantenimiento de catálogos y scripts auxiliares:
+   - Al agregar una nueva familia de componentes en `src/` y su ruta en `app/`,
+     regístrala en `scripts/components.config.mjs` (con `title`, `aliases`,
+     `route`, `description`, `src` y `app`) para que sea exportable.
+   - Si se añaden nuevos íconos de marcas en `src/brand-icons/` con inconsistencias
+     entre exportación `default` y nombrada, ejecuta `npm run arreglar:imports`
+     (`node arreglar-imports.js`) para normalizar `src/brand-icon.tsx` y `src/index.ts`.
+   - Si se modifican los archivos `.tsx` o `.css` de las plantillas en
+     `src/components/templates/`, recuerda regenerar `sources.generated.ts`
+     con `node scripts/gen-template-sources.mjs` para sincronizar la vista de
+     código y descarga en la galería.
+
+5. LICENCIAS Y NOTAS LEGALES INCLUIDAS EN EL CÓDIGO
+--------------------------------------------------------------------------------
+El repositorio incluye archivos de licencia y avisos de terceros que deben
+conservarse al distribuir los componentes:
+- Licencia del paquete principal: ISC (`package.json`).
+- `src/icons/LICENSE-ant-design-icons.txt`: Licencia de íconos basados en Ant Design.
+- `src/icons/animated/LICENSE-animateicons.txt` y `THIRD_PARTY_NOTICES.md`:
+  Avisos de copyright para íconos animados derivados de Lucide (ISC License),
+  Feather Icons (MIT License) y Hugeicons (`@hugeicons/core-free-icons`, MIT License).
+- `src/maps/LICENSE-react-simple-maps.txt`: Licencia para los componentes de mapas.
+================================================================================

@@ -1,0 +1,398 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import "./iconos.css";
+import Sidebar from "../components/Sidebar";
+import "page/dist/index.css";
+import {
+  IconDocumentation,
+  iconCatalog,
+  iconCategories,
+  type IconEntry,
+  type IconVariant,
+} from "page";
+
+const variants: { id: IconVariant; label: string }[] = [
+  { id: "line", label: "Line" },
+  { id: "solid", label: "Solid" },
+  { id: "duo", label: "Duo" },
+];
+
+/** "IconHeartLine" -> "Heart" */
+const displayName = (name: string) =>
+  name.replace(/^Icon/, "").replace(/(Line|Solid|Duo)$/, "");
+
+export default function IconosPage() {
+  const [category, setCategory] = useState<string>(iconCategories[0].id);
+  const [variant, setVariant] = useState<IconVariant>("line");
+  const [selected, setSelected] = useState<IconEntry | null>(null);
+  const [search, setSearch] = useState("");
+
+  const itemsOfCategory = useMemo(() => {
+    const q = search.trim().toLowerCase().replace(/[\s_-]+/g, "");
+
+    return iconCatalog.filter(
+      (item) =>
+        item.category === category &&
+        item.variant === variant &&
+        (!q || displayName(item.name).toLowerCase().includes(q)),
+    );
+  }, [category, variant, search]);
+
+  /* DETALLE DE UN ÍCONO */
+  if (selected) {
+    return (
+      <div className="layout icons-page">
+        <Sidebar />
+
+        <main className="content">
+          <button className="icons-back" onClick={() => setSelected(null)}>
+            ← Volver a los íconos
+          </button>
+
+          <h1>{displayName(selected.name)}</h1>
+
+          <IconDocumentation
+            icon={selected.component}
+            iconName={selected.name}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  /* LISTA DE ÍCONOS */
+  return (
+    <div className="layout icons-page">
+      <Sidebar />
+
+      <main className="content">
+        <h1>Icons</h1>
+
+        <p>Elige una categoría, el estilo y luego el ícono que quieres ver.</p>
+
+        {/* CATEGORÍAS */}
+        <div className="icons-categories">
+          {iconCategories.map((item) => (
+            <button
+              key={item.id}
+              className={category === item.id ? "active" : ""}
+              onClick={() => {
+                setCategory(item.id);
+                setSelected(null);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {/* ESTILO */}
+        <div className="icons-categories">
+          {variants.map((item) => (
+            <button
+              key={item.id}
+              className={variant === item.id ? "active" : ""}
+              onClick={() => setVariant(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {/* BUSCADOR */}
+        <div className="icons-search">
+          <input
+            type="text"
+            placeholder="Buscar ícono..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        {/* ÍCONOS */}
+        <div className="icons-grid">
+          {itemsOfCategory.length === 0 ? (
+            <p>No hay íconos que coincidan con tu búsqueda.</p>
+          ) : (
+            itemsOfCategory.map((item) => {
+              const Icon = item.component;
+
+              return (
+                <button
+                  key={item.name}
+                  className="icons-card"
+                  onClick={() => setSelected(item)}
+                >
+                  <div className="icons-card-icon">
+                    <Icon width={64} height={64} />
+                  </div>
+
+                  <span>{displayName(item.name)}</span>
+                </button>
+              );
+            })
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+
+
+
+
+
+///////////////////// css
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* Las clases .layout y .content vienen de tu CSS global. */
+
+.icons-page {
+  --ico-black: #0a0a0a;
+  --ico-gray-dark: #555555;
+  --ico-gray: #8a8a8a;
+  --ico-border: #e7e7e7;
+  --ico-white: #ffffff;
+
+  font-family: "Manrope", sans-serif;
+}
+
+.icons-page .content h1 {
+  margin: 0 0 8px;
+  color: var(--ico-black);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.icons-page .content > p {
+  margin: 0 0 28px;
+  color: var(--ico-gray-dark);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* CATEGORÍAS Y ESTILOS */
+.icons-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.icons-categories button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--ico-border);
+  border-radius: 100px;
+  background: var(--ico-white);
+  color: var(--ico-black);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+}
+
+.icons-categories button:hover {
+  border-color: var(--ico-black);
+  transform: translateY(-2px);
+}
+
+.icons-categories button.active {
+  border-color: var(--ico-black);
+  background: var(--ico-black);
+  color: var(--ico-white);
+}
+
+.icons-categories button:active {
+  transform: translateY(0);
+}
+
+/* BUSCADOR */
+.icons-search {
+  margin-bottom: 24px;
+}
+
+.icons-search input {
+  width: 100%;
+  max-width: 360px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ico-border);
+  border-radius: 100px;
+  background: var(--ico-white);
+  color: var(--ico-black);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.icons-search input::placeholder {
+  color: var(--ico-gray);
+}
+
+.icons-search input:focus {
+  border-color: var(--ico-black);
+}
+
+/* GRILLA */
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.icons-grid > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ico-gray-dark);
+  font-size: 13px;
+}
+
+.icons-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 12px 18px;
+  border: 1px solid var(--ico-border);
+  border-radius: 18px;
+  background: var(--ico-white);
+  color: var(--ico-black);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.icons-card:hover {
+  border-color: #cfcfcf;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+}
+
+.icons-card:active {
+  transform: translateY(0);
+}
+
+.icons-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+}
+
+.icons-card-icon svg {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.icons-card span {
+  color: var(--ico-black);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* BOTÓN VOLVER */
+.icons-back {
+  height: 38px;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  border: 1px solid var(--ico-black);
+  border-radius: 100px;
+  background: var(--ico-black);
+  color: var(--ico-white);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.icons-back:hover {
+  background: var(--ico-white);
+  color: var(--ico-black);
+  transform: translateY(-2px);
+}
+
+.icons-back:active {
+  transform: translateY(0);
+}
+
+/* FOCO */
+.icons-categories button:focus-visible,
+.icons-card:focus-visible,
+.icons-back:focus-visible {
+  outline: 2px solid var(--ico-black);
+  outline-offset: 3px;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .icons-page .content h1 {
+    font-size: 26px;
+  }
+
+  .icons-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  .icons-card {
+    padding: 20px 10px 16px;
+    border-radius: 16px;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 480px) {
+  .icons-page .content h1 {
+    font-size: 22px;
+  }
+
+  .icons-page .content > p {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .icons-categories {
+    gap: 6px;
+  }
+
+  .icons-categories button {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .icons-search input {
+    max-width: 100%;
+    height: 40px;
+    font-size: 12px;
+  }
+
+  .icons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .icons-card {
+    padding: 18px 8px 14px;
+    border-radius: 14px;
+  }
+
+  .icons-card span {
+    font-size: 10px;
+  }
+}
+

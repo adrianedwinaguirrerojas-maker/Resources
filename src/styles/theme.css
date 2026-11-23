@@ -1,0 +1,288 @@
+/* =========================================
+   UI — PALETAS DE COLOR
+   5 paletas × 2 modos (claro / oscuro).
+   Se activan con data-ui-palette y data-ui-mode
+   (el componente <UiTheme> los pone por ti).
+   Por defecto: Océano claro.
+========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* Océano · frío */
+:root,
+[data-ui-palette="ocean"] {
+  --ui-bg: #f3f8fb;
+  --ui-surface: #ffffff;
+  --ui-surface2: #e8f0f6;
+  --ui-border: #d6e2ec;
+  --ui-border-strong: #b9cbda;
+  --ui-text: #0e2233;
+  --ui-muted: #56708a;
+  --ui-primary: #1565a8;
+  --ui-primary-ink: #ffffff;
+  --ui-primary-strong: #0e4d85;
+  --ui-secondary: #0e9aa7;
+  --ui-secondary-ink: #0a6b75;
+  --ui-accent: #e8a23c;
+  --ui-success: #1a9462;
+  --ui-warning: #d9951a;
+  --ui-danger: #cf3e55;
+  --ui-info: #2f7fd6;
+  --ui-shadow: 14 34 51;
+  color-scheme: light;
+}
+
+[data-ui-mode="dark"]:not([data-ui-palette]),
+[data-ui-palette="ocean"][data-ui-mode="dark"] {
+  --ui-bg: #09151f;
+  --ui-surface: #0f2231;
+  --ui-surface2: #163247;
+  --ui-border: #234559;
+  --ui-border-strong: #305b74;
+  --ui-text: #e4f0f8;
+  --ui-muted: #8fb0c6;
+  --ui-primary: #4aa8ea;
+  --ui-primary-ink: #05121c;
+  --ui-primary-strong: #8ccaf5;
+  --ui-secondary: #34c3cf;
+  --ui-secondary-ink: #7fe0e8;
+  --ui-accent: #f0b95c;
+  --ui-success: #3fcf92;
+  --ui-warning: #f0b84a;
+  --ui-danger: #f2657a;
+  --ui-info: #6aa9f5;
+  --ui-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* Atardecer · cálido */
+[data-ui-palette="sunset"] {
+  --ui-bg: #fff7ef;
+  --ui-surface: #ffffff;
+  --ui-surface2: #fdeedc;
+  --ui-border: #f0dcc6;
+  --ui-border-strong: #e2c4a3;
+  --ui-text: #2d1b12;
+  --ui-muted: #82604b;
+  --ui-primary: #c9481d;
+  --ui-primary-ink: #ffffff;
+  --ui-primary-strong: #9a3412;
+  --ui-secondary: #e69a1f;
+  --ui-secondary-ink: #8a5a06;
+  --ui-accent: #6a4fb0;
+  --ui-success: #3f8f4e;
+  --ui-warning: #d98a10;
+  --ui-danger: #b4233c;
+  --ui-info: #3a7bbf;
+  --ui-shadow: 60 30 12;
+  color-scheme: light;
+}
+
+[data-ui-palette="sunset"][data-ui-mode="dark"] {
+  --ui-bg: #1a110d;
+  --ui-surface: #261914;
+  --ui-surface2: #33231b;
+  --ui-border: #4a352a;
+  --ui-border-strong: #644838;
+  --ui-text: #fcefe3;
+  --ui-muted: #c9ab97;
+  --ui-primary: #ff875a;
+  --ui-primary-ink: #1f0d05;
+  --ui-primary-strong: #ffb08f;
+  --ui-secondary: #f5b04a;
+  --ui-secondary-ink: #fdd48c;
+  --ui-accent: #b49af0;
+  --ui-success: #6ccf7f;
+  --ui-warning: #f6b24a;
+  --ui-danger: #ff6b86;
+  --ui-info: #6fb0f0;
+  --ui-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* Bosque · natural */
+[data-ui-palette="forest"] {
+  --ui-bg: #f2f7f1;
+  --ui-surface: #ffffff;
+  --ui-surface2: #e5efe3;
+  --ui-border: #d1e0cf;
+  --ui-border-strong: #b3ccb0;
+  --ui-text: #12281d;
+  --ui-muted: #52705c;
+  --ui-primary: #2a7a56;
+  --ui-primary-ink: #ffffff;
+  --ui-primary-strong: #1c5a3e;
+  --ui-secondary: #8a9f1f;
+  --ui-secondary-ink: #58680b;
+  --ui-accent: #c4733a;
+  --ui-success: #2e9a5f;
+  --ui-warning: #d4961a;
+  --ui-danger: #c4443a;
+  --ui-info: #3b84a8;
+  --ui-shadow: 18 40 28;
+  color-scheme: light;
+}
+
+[data-ui-palette="forest"][data-ui-mode="dark"] {
+  --ui-bg: #0c1912;
+  --ui-surface: #132920;
+  --ui-surface2: #1b3a2c;
+  --ui-border: #28503e;
+  --ui-border-strong: #376a52;
+  --ui-text: #e3f2e8;
+  --ui-muted: #94b5a2;
+  --ui-primary: #52c28e;
+  --ui-primary-ink: #04130b;
+  --ui-primary-strong: #93e0bb;
+  --ui-secondary: #bcd45a;
+  --ui-secondary-ink: #dbe9a0;
+  --ui-accent: #e8a06a;
+  --ui-success: #54d08a;
+  --ui-warning: #efbd4d;
+  --ui-danger: #f2736a;
+  --ui-info: #62b4d8;
+  --ui-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* Lavanda · frío con acento cálido */
+[data-ui-palette="lavender"] {
+  --ui-bg: #f6f5fd;
+  --ui-surface: #ffffff;
+  --ui-surface2: #ebeafa;
+  --ui-border: #dcdaf2;
+  --ui-border-strong: #c3c0e6;
+  --ui-text: #1b1938;
+  --ui-muted: #625f8c;
+  --ui-primary: #5650d4;
+  --ui-primary-ink: #ffffff;
+  --ui-primary-strong: #3f39b0;
+  --ui-secondary: #1faaa0;
+  --ui-secondary-ink: #0d6c65;
+  --ui-accent: #ee8456;
+  --ui-success: #25a06f;
+  --ui-warning: #dc9a1c;
+  --ui-danger: #cc3f5f;
+  --ui-info: #3d82e0;
+  --ui-shadow: 27 25 56;
+  color-scheme: light;
+}
+
+[data-ui-palette="lavender"][data-ui-mode="dark"] {
+  --ui-bg: #100f26;
+  --ui-surface: #1a1936;
+  --ui-surface2: #252350;
+  --ui-border: #353270;
+  --ui-border-strong: #48449a;
+  --ui-text: #ecebff;
+  --ui-muted: #a8a5da;
+  --ui-primary: #8f8bff;
+  --ui-primary-ink: #0d0b2a;
+  --ui-primary-strong: #c1bfff;
+  --ui-secondary: #45d1c4;
+  --ui-secondary-ink: #93e8df;
+  --ui-accent: #ff9d70;
+  --ui-success: #4cd496;
+  --ui-warning: #f2bd4f;
+  --ui-danger: #ff6f8d;
+  --ui-info: #6faaff;
+  --ui-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* Arena · cálido con acento frío */
+[data-ui-palette="sand"] {
+  --ui-bg: #faf5ec;
+  --ui-surface: #ffffff;
+  --ui-surface2: #f1e8d8;
+  --ui-border: #e3d6bf;
+  --ui-border-strong: #cdbb99;
+  --ui-text: #2b2417;
+  --ui-muted: #76664c;
+  --ui-primary: #9a5b24;
+  --ui-primary-ink: #ffffff;
+  --ui-primary-strong: #744216;
+  --ui-secondary: #2f8481;
+  --ui-secondary-ink: #1c5754;
+  --ui-accent: #d3a02c;
+  --ui-success: #3a924f;
+  --ui-warning: #cf8f17;
+  --ui-danger: #bd3b3b;
+  --ui-info: #3a7ca5;
+  --ui-shadow: 43 36 23;
+  color-scheme: light;
+}
+
+[data-ui-palette="sand"][data-ui-mode="dark"] {
+  --ui-bg: #17120c;
+  --ui-surface: #221b12;
+  --ui-surface2: #2e2518;
+  --ui-border: #433725;
+  --ui-border-strong: #5c4b32;
+  --ui-text: #f7ecda;
+  --ui-muted: #bfac8a;
+  --ui-primary: #e0944f;
+  --ui-primary-ink: #1e1005;
+  --ui-primary-strong: #f0be8d;
+  --ui-secondary: #5ec0ba;
+  --ui-secondary-ink: #a2e2de;
+  --ui-accent: #e9c45e;
+  --ui-success: #66cc7f;
+  --ui-warning: #f1bd4f;
+  --ui-danger: #f06c6c;
+  --ui-info: #69b2dc;
+  --ui-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* =========================================
+   TOKENS DERIVADOS (se recalculan con cada paleta)
+========================================= */
+:root,
+[data-ui-palette],
+[data-ui-mode],
+.ui-theme {
+  --ui-primary-soft: color-mix(in srgb, var(--ui-primary) 13%, var(--ui-surface));
+  --ui-primary-soft-2: color-mix(in srgb, var(--ui-primary) 22%, var(--ui-surface));
+  --ui-secondary-soft: color-mix(in srgb, var(--ui-secondary) 15%, var(--ui-surface));
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 18%, var(--ui-surface));
+  --ui-success-soft: color-mix(in srgb, var(--ui-success) 14%, var(--ui-surface));
+  --ui-warning-soft: color-mix(in srgb, var(--ui-warning) 17%, var(--ui-surface));
+  --ui-danger-soft: color-mix(in srgb, var(--ui-danger) 13%, var(--ui-surface));
+  --ui-info-soft: color-mix(in srgb, var(--ui-info) 14%, var(--ui-surface));
+  --ui-success-ink: color-mix(in srgb, var(--ui-success) 62%, var(--ui-text));
+  --ui-warning-ink: color-mix(in srgb, var(--ui-warning) 52%, var(--ui-text));
+  --ui-danger-ink: color-mix(in srgb, var(--ui-danger) 66%, var(--ui-text));
+  --ui-info-ink: color-mix(in srgb, var(--ui-info) 62%, var(--ui-text));
+  --ui-accent-ink: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-text));
+  --ui-focus: color-mix(in srgb, var(--ui-primary) 42%, transparent);
+  --ui-hover: color-mix(in srgb, var(--ui-text) 6%, transparent);
+  --ui-overlay: rgb(var(--ui-shadow, 0 0 0) / 0.5);
+
+  --ui-radius-sm: 8px;
+  --ui-radius: 12px;
+  --ui-radius-lg: 18px;
+  --ui-shadow-sm: 0 1px 2px rgb(var(--ui-shadow) / 0.06), 0 2px 8px rgb(var(--ui-shadow) / 0.05);
+  --ui-shadow-md: 0 2px 6px rgb(var(--ui-shadow) / 0.07), 0 12px 28px rgb(var(--ui-shadow) / 0.09);
+  --ui-shadow-lg: 0 4px 10px rgb(var(--ui-shadow) / 0.08), 0 28px 60px rgb(var(--ui-shadow) / 0.18);
+  --ui-font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* Contenedor con tema: pinta el fondo y el texto de la paleta */
+.ui-theme {
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ui-theme--fill {
+  background: var(--ui-bg);
+  min-height: 100%;
+}
+
+.ui-theme,
+.ui-theme *,
+.ui-portal,
+.ui-portal * {
+  box-sizing: border-box;
+}

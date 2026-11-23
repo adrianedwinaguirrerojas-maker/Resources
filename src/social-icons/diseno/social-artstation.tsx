@@ -1,0 +1,19 @@
+"use client";
+
+import type { SVGProps } from "react";
+
+export default function SocialArtStation(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 48 48"
+      fill="none"
+      role="img"
+      aria-label="ArtStation"
+      {...props}
+    >
+      <rect x="3" y="3" width="42" height="42" rx="21" fill="#FFFFFF" stroke="#13AFF0" strokeWidth="2" />
+      <path transform="translate(11.76 11.76) scale(1.02)" fill="#13AFF0" d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z" />
+    </svg>
+  );
+}

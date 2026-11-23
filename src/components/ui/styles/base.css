@@ -1,0 +1,69 @@
+/* =========================================
+   BASE — tonos, campos, etiquetas, ayuda
+========================================= */
+
+:root,
+[data-ui-palette],
+[data-ui-mode],
+.ui-theme {
+  --ui-on-strong: #ffffff;
+  --ui-on-bright: #241703;
+}
+[data-ui-mode="dark"] { --ui-on-strong: #08111a; }
+
+/* Tonos reutilizables: --tone (fuerte) · --tone-soft (fondo suave) · --tone-ink (texto sobre el suave) · --tone-on (texto sobre el fuerte) */
+.ui-tone--neutral   { --tone: var(--ui-muted);     --tone-soft: var(--ui-surface2);      --tone-ink: var(--ui-text);          --tone-on: var(--ui-surface); }
+.ui-tone--primary   { --tone: var(--ui-primary);   --tone-soft: var(--ui-primary-soft); --tone-ink: var(--ui-primary-strong); --tone-on: var(--ui-primary-ink); }
+.ui-tone--secondary { --tone: var(--ui-secondary); --tone-soft: var(--ui-secondary-soft); --tone-ink: var(--ui-secondary-ink); --tone-on: var(--ui-on-strong); }
+.ui-tone--accent    { --tone: var(--ui-accent);    --tone-soft: var(--ui-accent-soft);   --tone-ink: var(--ui-accent-ink);    --tone-on: var(--ui-on-bright); }
+.ui-tone--success   { --tone: var(--ui-success);   --tone-soft: var(--ui-success-soft);  --tone-ink: var(--ui-success-ink);   --tone-on: var(--ui-on-strong); }
+.ui-tone--warning   { --tone: var(--ui-warning);   --tone-soft: var(--ui-warning-soft);  --tone-ink: var(--ui-warning-ink);   --tone-on: var(--ui-on-bright); }
+.ui-tone--danger    { --tone: var(--ui-danger);    --tone-soft: var(--ui-danger-soft);   --tone-ink: var(--ui-danger-ink);    --tone-on: var(--ui-on-strong); }
+.ui-tone--info      { --tone: var(--ui-info);      --tone-soft: var(--ui-info-soft);     --tone-ink: var(--ui-info-ink);      --tone-on: var(--ui-on-strong); }
+
+/* Tamaños de controles */
+.ui-control--sm { --ui-h: 34px; --ui-fs: 13px; --ui-px: 12px; }
+.ui-control--md { --ui-h: 42px; --ui-fs: 14px; --ui-px: 14px; }
+.ui-control--lg { --ui-h: 50px; --ui-fs: 15px; --ui-px: 16px; }
+
+/* Campo = etiqueta + control + mensaje */
+.ui-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+
+.ui-label {
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.ui-label__req { margin-left: 3px; color: var(--ui-danger); }
+
+.ui-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--ui-muted);
+  font-family: var(--ui-font);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.ui-help svg { flex-shrink: 0; margin-top: 1px; }
+.ui-help--error { color: var(--ui-danger-ink); }
+.ui-help--success { color: var(--ui-success-ink); }
+
+.ui-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 12px; }
+.ui-fieldset:disabled { opacity: 0.55; }
+.ui-fieldset__legend { padding: 0; margin-bottom: 2px; color: var(--ui-text); font-family: var(--ui-font); font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
+.ui-fieldset--card {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+}
+.ui-fieldset--card .ui-fieldset__legend { padding: 0 8px; margin-left: -8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-theme *, .ui-portal * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

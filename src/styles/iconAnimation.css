@@ -1,0 +1,75 @@
+/* Controles y estados añadidos para los íconos animados.
+   Solo usa clases nuevas o refuerzos mínimos sobre las existentes. */
+
+.is-sets {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
+
+.ic-anim-hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.ic-control input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ic-control .ic-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.is-more {
+  display: block;
+  margin: 0.9rem auto 0;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.is-more:hover {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* Marcador mientras se carga el módulo de un ícono animado. */
+.is-skeleton {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  animation: is-skeleton-pulse 1.1s ease-in-out infinite;
+}
+
+.is-skeleton-lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+}
+
+@keyframes is-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-skeleton {
+    animation: none;
+  }
+}

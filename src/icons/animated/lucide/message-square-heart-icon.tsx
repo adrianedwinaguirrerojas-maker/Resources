@@ -1,0 +1,160 @@
+"use client";
+
+import { cn } from "../cn";
+import { withPlayback } from "../playback";
+import type { Variants } from "motion/react";
+import {
+ LazyMotion,
+ domMin,
+ m,
+ useAnimation,
+ useReducedMotion,
+} from "motion/react";
+import {
+ forwardRef,
+ useCallback,
+ useImperativeHandle,
+ useRef,
+ type HTMLAttributes,
+} from "react";
+export interface MessageSquareHeartIconHandle {
+ startAnimation: () => void;
+ stopAnimation: () => void;
+}
+
+export interface MessageSquareHeartIconProps extends Omit<
+ HTMLAttributes<HTMLDivElement>,
+ | "color"
+ | "onDrag"
+ | "onDragStart"
+ | "onDragEnd"
+ | "onAnimationStart"
+ | "onAnimationEnd"
+ | "onAnimationIteration"
+> {
+ size?: number | string;
+ duration?: number;
+ isAnimated?: boolean;
+ color?: string;
+}
+
+const MessageSquareHeartIconBase = forwardRef<
+ MessageSquareHeartIconHandle,
+ MessageSquareHeartIconProps
+>(
+ (
+  {
+   onMouseEnter,
+   onMouseLeave,
+   className,
+   size = 24,
+   duration = 1,
+   isAnimated = true,
+   color,
+   ...props
+  },
+  ref,
+ ) => {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+   isControlled.current = true;
+   return {
+    startAnimation: () =>
+     reduced ? controls.start("normal") : controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
+   };
+  });
+
+  const handleEnter = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(e as any);
+   },
+   [controls, reduced, isAnimated, onMouseEnter],
+  );
+
+  const handleLeave = useCallback(
+   (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isControlled.current) {
+     controls.start("normal");
+    } else {
+     onMouseLeave?.(e as any);
+    }
+   },
+   [controls, onMouseLeave],
+  );
+
+  const bubbleVariants: Variants = {
+   normal: { scale: 1 },
+   animate: {
+    scale: [1, 0.7, 1.05, 1],
+    transition: {
+     duration: 0.65 * duration,
+     ease: "easeInOut",
+     times: [0, 0.35, 0.75, 1],
+    },
+   },
+  };
+
+  const heartVariants: Variants = {
+   normal: { scale: 1 },
+   animate: {
+    scale: [1, 1.13, 0.97, 1.07, 1],
+    transition: {
+     duration: 0.8 * duration,
+     ease: "easeInOut",
+     times: [0, 0.25, 0.5, 0.75, 1],
+    },
+   },
+  };
+
+  return (
+   <LazyMotion features={domMin} strict>
+    <m.div
+     className={cn("inline-flex items-center justify-center", className)}
+     onMouseEnter={handleEnter}
+     onMouseLeave={handleLeave}
+     {...props}
+     style={{ color, ...props.style }}
+    >
+     <m.svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      animate={controls}
+      initial="normal"
+     >
+      <m.g
+       variants={bubbleVariants}
+       style={{ transformBox: "view-box", originX: "4px", originY: "20px" }}
+      >
+       <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+       <m.path
+        d="M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5"
+        variants={heartVariants}
+        style={{ transformBox: "view-box", originX: "12px", originY: "11px" }}
+       />
+      </m.g>
+     </m.svg>
+    </m.div>
+   </LazyMotion>
+  );
+ },
+);
+
+MessageSquareHeartIconBase.displayName = "MessageSquareHeartIconBase";
+/** Versión pública: añade animate / speed / loop / once. */
+const MessageSquareHeartIcon = withPlayback<MessageSquareHeartIconProps, MessageSquareHeartIconHandle>(MessageSquareHeartIconBase, "MessageSquareHeartIcon", 0.8);
+MessageSquareHeartIcon.displayName = "MessageSquareHeartIcon";
+
+export { MessageSquareHeartIcon };

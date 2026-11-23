@@ -1,0 +1,19 @@
+"use client";
+
+import type { SVGProps } from "react";
+
+export default function SocialSubstack(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 48 48"
+      fill="none"
+      role="img"
+      aria-label="Substack"
+      {...props}
+    >
+      <rect x="2" y="2" width="44" height="44" rx="9" fill="#FF6719" />
+      <path transform="translate(12.96 12.96) scale(0.92)" fill="#FFFFFF" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+    </svg>
+  );
+}

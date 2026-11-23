@@ -1,0 +1,146 @@
+"use client";
+
+import { cn } from "../cn";
+import { withPlayback } from "../playback";
+import type { Variants } from "motion/react";
+import {
+ LazyMotion,
+ domMin,
+ m,
+ useAnimation,
+ useReducedMotion,
+} from "motion/react";
+import {
+ forwardRef,
+ useCallback,
+ useImperativeHandle,
+ useRef,
+ type HTMLAttributes,
+} from "react";
+export interface Menu02IconHandle {
+ startAnimation: () => void;
+ stopAnimation: () => void;
+}
+
+export interface Menu02IconProps extends Omit<
+ HTMLAttributes<HTMLDivElement>,
+ | "color"
+ | "onDrag"
+ | "onDragStart"
+ | "onDragEnd"
+ | "onAnimationStart"
+ | "onAnimationEnd"
+ | "onAnimationIteration"
+> {
+ size?: number | string;
+ duration?: number;
+ isAnimated?: boolean;
+ color?: string;
+}
+
+const Menu02IconBase = forwardRef<Menu02IconHandle, Menu02IconProps>(
+ (
+  {
+   onMouseEnter,
+   onMouseLeave,
+   className,
+   size = 24,
+   duration = 1,
+   isAnimated = true,
+   color,
+   ...props
+  },
+  ref,
+ ) => {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+   isControlled.current = true;
+   return {
+    startAnimation: () =>
+     reduced ? controls.start("normal") : controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
+   };
+  });
+
+  const handleEnter = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(e as any);
+   },
+   [controls, reduced, isAnimated, onMouseEnter],
+  );
+
+  const handleLeave = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isControlled.current) controls.start("normal");
+    else onMouseLeave?.(e as any);
+   },
+   [controls, onMouseLeave],
+  );
+
+  const lineVariants = (delay: number, shrink: number): Variants => ({
+   normal: { scaleX: 1 },
+   animate: {
+    scaleX: [1, shrink, 1],
+    transition: {
+     duration: 0.5 * duration,
+     ease: "easeInOut",
+     delay: delay * duration,
+    },
+   },
+  });
+
+  return (
+   <LazyMotion features={domMin} strict>
+    <m.div
+     className={cn("inline-flex items-center justify-center", className)}
+     onMouseEnter={handleEnter}
+     onMouseLeave={handleLeave}
+     {...props}
+     style={{ color, ...props.style }}
+    >
+     <m.svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      animate={controls}
+      initial="normal"
+     >
+      <m.path
+       d="M20 5L4 5"
+       variants={lineVariants(0, 0.7)}
+       style={{ transformBox: "view-box", originX: "20px", originY: "5px" }}
+      />
+      <m.path
+       d="M20 12L10 12"
+       variants={lineVariants(0.06, 0.5)}
+       style={{ transformBox: "view-box", originX: "20px", originY: "12px" }}
+      />
+      <m.path
+       d="M20 19L4 19"
+       variants={lineVariants(0.12, 0.7)}
+       style={{ transformBox: "view-box", originX: "20px", originY: "19px" }}
+      />
+     </m.svg>
+    </m.div>
+   </LazyMotion>
+  );
+ },
+);
+
+Menu02IconBase.displayName = "Menu02IconBase";
+/** Versión pública: añade animate / speed / loop / once. */
+const Menu02Icon = withPlayback<Menu02IconProps, Menu02IconHandle>(Menu02IconBase, "Menu02Icon", 0.5);
+Menu02Icon.displayName = "Menu02Icon";
+
+export { Menu02Icon };

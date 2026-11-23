@@ -1,0 +1,153 @@
+"use client";
+
+import { cn } from "../cn";
+import { withPlayback } from "../playback";
+import type { Variants } from "motion/react";
+import {
+ LazyMotion,
+ domMin,
+ m,
+ useAnimation,
+ useReducedMotion,
+} from "motion/react";
+import {
+ forwardRef,
+ useCallback,
+ useImperativeHandle,
+ useRef,
+ type HTMLAttributes,
+} from "react";
+export interface DiffIconHandle {
+ startAnimation: () => void;
+ stopAnimation: () => void;
+}
+
+export interface DiffIconProps extends Omit<
+ HTMLAttributes<HTMLDivElement>,
+ | "color"
+ | "onDrag"
+ | "onDragStart"
+ | "onDragEnd"
+ | "onAnimationStart"
+ | "onAnimationEnd"
+ | "onAnimationIteration"
+> {
+ size?: number | string;
+ duration?: number;
+ isAnimated?: boolean;
+ color?: string;
+}
+
+const DiffIconBase = forwardRef<DiffIconHandle, DiffIconProps>(
+ (
+  {
+   onMouseEnter,
+   onMouseLeave,
+   className,
+   size = 24,
+   duration = 1,
+   isAnimated = true,
+   color,
+   ...props
+  },
+  ref,
+ ) => {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+   isControlled.current = true;
+   return {
+    startAnimation: () =>
+     reduced ? controls.start("normal") : controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
+   };
+  });
+
+  const handleEnter = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(e as any);
+   },
+   [controls, reduced, isAnimated, onMouseEnter],
+  );
+
+  const handleLeave = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isControlled.current) controls.start("normal");
+    else onMouseLeave?.(e as any);
+   },
+   [controls, onMouseLeave],
+  );
+
+  const plusVariants: Variants = {
+   normal: { rotate: 0, scale: 1, transition: { duration: 0 } },
+   animate: {
+    rotate: [0, 180],
+    scale: [1, 1.1, 1],
+    transition: { duration: 0.95 * duration, ease: "easeInOut" },
+   },
+  };
+
+  const minusVariants: Variants = {
+   normal: { scaleX: 1 },
+   animate: {
+    scaleX: [1, 0.55, 1.05, 1],
+    transition: {
+     duration: 0.5 * duration,
+     ease: "easeInOut",
+     times: [0, 0.4, 0.75, 1],
+     delay: 0.12 * duration,
+    },
+   },
+  };
+
+  return (
+   <LazyMotion features={domMin} strict>
+    <m.div
+     className={cn("inline-flex items-center justify-center", className)}
+     onMouseEnter={handleEnter}
+     onMouseLeave={handleLeave}
+     {...props}
+     style={{ color, ...props.style }}
+    >
+     <m.svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      animate={controls}
+      initial="normal"
+     >
+      <m.g
+       variants={plusVariants}
+       style={{ transformBox: "view-box", originX: "12px", originY: "10px" }}
+      >
+       <path d="M12 3v14" />
+       <path d="M5 10h14" />
+      </m.g>
+      <m.path
+       d="M5 21h14"
+       variants={minusVariants}
+       style={{ transformBox: "view-box", originX: "12px", originY: "21px" }}
+      />
+     </m.svg>
+    </m.div>
+   </LazyMotion>
+  );
+ },
+);
+
+DiffIconBase.displayName = "DiffIconBase";
+/** Versión pública: añade animate / speed / loop / once. */
+const DiffIcon = withPlayback<DiffIconProps, DiffIconHandle>(DiffIconBase, "DiffIcon", 0.95);
+DiffIcon.displayName = "DiffIcon";
+
+export { DiffIcon };

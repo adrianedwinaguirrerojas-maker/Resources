@@ -1,0 +1,136 @@
+"use client";
+
+import { cn } from "../cn";
+import { withPlayback } from "../playback";
+import type { Variants } from "motion/react";
+import {
+ LazyMotion,
+ domMin,
+ m,
+ useAnimation,
+ useReducedMotion,
+} from "motion/react";
+import {
+ forwardRef,
+ useCallback,
+ useImperativeHandle,
+ useRef,
+ type HTMLAttributes,
+} from "react";
+export interface GitCompareIconHandle {
+ startAnimation: () => void;
+ stopAnimation: () => void;
+}
+
+export interface GitCompareIconProps extends Omit<
+ HTMLAttributes<HTMLDivElement>,
+ | "color"
+ | "onDrag"
+ | "onDragStart"
+ | "onDragEnd"
+ | "onAnimationStart"
+ | "onAnimationEnd"
+ | "onAnimationIteration"
+> {
+ size?: number | string;
+ duration?: number;
+ isAnimated?: boolean;
+ color?: string;
+}
+
+const GitCompareIconBase = forwardRef<GitCompareIconHandle, GitCompareIconProps>(
+ (
+  {
+   onMouseEnter,
+   onMouseLeave,
+   className,
+   size = 24,
+   duration = 1,
+   isAnimated = true,
+   color,
+   ...props
+  },
+  ref,
+ ) => {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+   isControlled.current = true;
+   return {
+    startAnimation: () =>
+     reduced ? controls.start("normal") : controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
+   };
+  });
+
+  const handleEnter = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(e as any);
+   },
+   [controls, reduced, isAnimated, onMouseEnter],
+  );
+
+  const handleLeave = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isControlled.current) controls.start("normal");
+    else onMouseLeave?.(e as any);
+   },
+   [controls, onMouseLeave],
+  );
+
+  const nodeVariants = (delay: number): Variants => ({
+   normal: { y: 0 },
+   animate: {
+    y: [0, -1.8, 0.5, 0],
+    transition: {
+     duration: 0.6 * duration,
+     ease: "easeInOut",
+     times: [0, 0.35, 0.7, 1],
+     delay: delay * duration,
+    },
+   },
+  });
+
+  return (
+   <LazyMotion features={domMin} strict>
+    <m.div
+     className={cn("inline-flex items-center justify-center", className)}
+     onMouseEnter={handleEnter}
+     onMouseLeave={handleLeave}
+     {...props}
+     style={{ color, ...props.style }}
+    >
+     <m.svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      animate={controls}
+      initial="normal"
+     >
+      <m.circle cx="18" cy="18" r="3" variants={nodeVariants(0)} />
+      <m.circle cx="6" cy="6" r="3" variants={nodeVariants(0.12)} />
+      <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+      <path d="M11 18H8a2 2 0 0 1-2-2V9" />
+     </m.svg>
+    </m.div>
+   </LazyMotion>
+  );
+ },
+);
+
+GitCompareIconBase.displayName = "GitCompareIconBase";
+/** Versión pública: añade animate / speed / loop / once. */
+const GitCompareIcon = withPlayback<GitCompareIconProps, GitCompareIconHandle>(GitCompareIconBase, "GitCompareIcon", 0.6);
+GitCompareIcon.displayName = "GitCompareIcon";
+
+export { GitCompareIcon };

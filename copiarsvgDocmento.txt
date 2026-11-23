@@ -1,0 +1,458 @@
+"use client";
+
+import { useMemo, useState, type ComponentType } from "react";
+
+import AnimatedSvg from "./AnimatedSvg";
+import SvgWrapper from "./SvgWrapper";
+
+import "./styles/styleD.css";
+
+type Shape = "rectangle" | "square" | "circle";
+
+type Format = "1x1" | "4x3";
+
+type Animation =
+  | "none"
+  | "one"
+  | "two"
+  | "three"
+  | "four"
+  | "five"
+  | "six"
+  | "seven"
+  | "eight"
+  | "nine"
+  | "ten"
+  | "eleven"
+  | "twelve"
+  | "thirteen"
+  | "fourteen"
+  | "fifteen"
+  | "sixteen"
+  | "seventeen"
+  | "eighteen"
+  | "nineteen"
+  | "twenty"
+  | "twentyOne"
+  | "twentyTwo"
+  | "twentyThree"
+  | "twentyFour";
+
+interface SvgDocumentationProps {
+  /** Componente de la bandera en formato cuadrado (viewBox 1:1) */
+  svg1x1: ComponentType;
+
+  /** Componente de la bandera en formato rectangular (viewBox 4:3) */
+  svg4x3: ComponentType;
+
+  /**
+   * Nombre base usado solo para generar el snippet de código.
+   * Ej: "Francia" -> FlagFrancia1x1 / FlagFrancia4x3
+   */
+  svgName?: string;
+}
+
+// Relación ancho/alto real de cada asset.
+const ASPECT_RATIO: Record<Format, number> = {
+  "1x1": 1,
+  "4x3": 4 / 3,
+};
+
+export default function SvgDocumentation({
+  svg1x1: Svg1x1,
+  svg4x3: Svg4x3,
+  svgName = "Bandera",
+}: SvgDocumentationProps) {
+  const [shape, setShape] = useState<Shape>("rectangle");
+
+  const [width, setWidth] = useState(429);
+
+  const [height, setHeight] = useState(() =>
+    Math.round(429 / ASPECT_RATIO["4x3"]),
+  );
+
+  const [borderRadius, setBorderRadius] =
+    useState<number | string>(10);
+
+  const [animation, setAnimation] =
+    useState<Animation>("one");
+
+  /*
+   * El formato depende automáticamente de la forma:
+   *
+   * Rectangle → 4x3
+   * Square    → 1x1
+   * Circle    → 1x1
+   */
+  const format: Format =
+    shape === "rectangle" ? "4x3" : "1x1";
+
+  // Componente activo según la forma/formato elegido.
+  const SvgComponent =
+    format === "1x1" ? Svg1x1 : Svg4x3;
+
+  // Nombre del componente que aparecerá en el código.
+  const componentName =
+    `Flag${svgName}${format}`;
+
+  /*
+   * Calcula el alto automáticamente.
+   *
+   * Rectangle → respeta el formato 4x3.
+   * Square    → 1:1.
+   * Circle    → 1:1.
+   */
+  const recalcHeight = (
+    newWidth: number,
+    currentShape: Shape,
+  ) => {
+    if (
+      currentShape === "square" ||
+      currentShape === "circle"
+    ) {
+      return newWidth;
+    }
+
+    return Math.round(
+      newWidth / ASPECT_RATIO["4x3"],
+    );
+  };
+
+  /*
+   * Código de los IMPORTS.
+   *
+   * Este bloque se copia por separado.
+   */
+  const importsCode = useMemo(() => {
+    return `import "page/dist/index.css";
+
+import {
+  AnimatedSvg,
+  SvgWrapper,
+  ${componentName},
+} from "page";`;
+  }, [componentName]);
+
+  /*
+   * Código del COMPONENTE.
+   *
+   * Este bloque se copia por separado.
+   */
+  const componentCode = useMemo(() => {
+    const radius =
+      typeof borderRadius === "number"
+        ? `{${borderRadius}}`
+        : `"${borderRadius}"`;
+
+    return `<AnimatedSvg animation="${animation}">
+  <SvgWrapper
+    shape="${shape}"
+    width={${width}}
+    height={${height}}
+    borderRadius=${radius}
+  >
+    <${componentName} />
+  </SvgWrapper>
+</AnimatedSvg>`;
+  }, [
+    shape,
+    width,
+    height,
+    borderRadius,
+    animation,
+    componentName,
+  ]);
+
+  /*
+   * Copiar código al portapapeles.
+   */
+  const copyCode = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      console.error(
+        "No se pudo copiar el código",
+      );
+    }
+  };
+
+  /*
+   * Cambiar la forma.
+   *
+   * Rectangle → 4x3
+   * Square    → 1x1
+   * Circle    → 1x1
+   */
+  const handleShapeChange = (value: Shape) => {
+    setShape(value);
+
+    if (value === "rectangle") {
+      setHeight(
+        recalcHeight(width, "rectangle"),
+      );
+
+      setBorderRadius(10);
+    }
+
+    if (value === "square") {
+      setHeight(width);
+      setBorderRadius(0);
+    }
+
+    if (value === "circle") {
+      setHeight(width);
+      setBorderRadius("50%");
+    }
+  };
+
+  /*
+   * Cambiar tamaño.
+   */
+  const handleSizeChange = (value: number) => {
+    setWidth(value);
+
+    setHeight(
+      recalcHeight(value, shape),
+    );
+  };
+
+  return (
+    <section className="flag-documentation">
+
+      {/* PREVIEW */}
+      <div className="doc-card">
+        <div className="doc-header">
+          <span>Preview</span>
+        </div>
+
+        <div className="flag-preview">
+          <AnimatedSvg animation={animation}>
+            <SvgWrapper
+              shape={shape}
+              width={width}
+              height={height}
+              borderRadius={borderRadius}
+            >
+              <SvgComponent />
+            </SvgWrapper>
+          </AnimatedSvg>
+        </div>
+      </div>
+
+      {/* ANIMATIONS */}
+      <div className="doc-control">
+        <h3>Animations</h3>
+
+        <div className="doc-animation-grid">
+          {(
+            [
+              "none",
+              "one",
+              "two",
+              "three",
+              "four",
+              "five",
+              "six",
+              "seven",
+              "eight",
+              "nine",
+              "ten",
+              "eleven",
+              "twelve",
+              "thirteen",
+              "fourteen",
+              "fifteen",
+              "sixteen",
+              "seventeen",
+              "eighteen",
+              "nineteen",
+              "twenty",
+              "twentyOne",
+              "twentyTwo",
+              "twentyThree",
+              "twentyFour",
+            ] as Animation[]
+          ).map((item) => (
+            <button
+              key={item}
+              className={
+                animation === item
+                  ? "active"
+                  : ""
+              }
+              onClick={() =>
+                setAnimation(item)
+              }
+            >
+              {item === "none"
+                ? "None"
+                : item.charAt(0).toUpperCase() +
+                  item.slice(1)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* SHAPE */}
+      <div className="doc-control">
+        <h3>Shape</h3>
+
+        <div className="doc-buttons">
+          <button
+            className={
+              shape === "rectangle"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleShapeChange("rectangle")
+            }
+          >
+            Rectangle
+          </button>
+
+          <button
+            className={
+              shape === "square"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleShapeChange("square")
+            }
+          >
+            Square
+          </button>
+
+          <button
+            className={
+              shape === "circle"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              handleShapeChange("circle")
+            }
+          >
+            Circle
+          </button>
+        </div>
+      </div>
+
+      {/* SIZE */}
+      <div className="doc-control">
+        <div className="doc-control-title">
+          <h3>Size</h3>
+
+          <span>
+            {width}px
+          </span>
+        </div>
+
+        <input
+          type="range"
+          min="50"
+          max="600"
+          value={width}
+          onChange={(event) =>
+            handleSizeChange(
+              Number(event.target.value),
+            )
+          }
+        />
+      </div>
+
+      {/* BORDER RADIUS */}
+      <div className="doc-control">
+        <div className="doc-control-title">
+          <h3>Border Radius</h3>
+
+          <span>
+            {typeof borderRadius === "number"
+              ? `${borderRadius}px`
+              : borderRadius}
+          </span>
+        </div>
+
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={
+            borderRadius === "50%"
+              ? 100
+              : Number(borderRadius)
+          }
+          disabled={shape === "circle"}
+          onChange={(event) =>
+            setBorderRadius(
+              Number(event.target.value),
+            )
+          }
+        />
+      </div>
+
+      {/* INSTALLATION */}
+      <div className="doc-card">
+        <div className="doc-header">
+          <span>Installation</span>
+
+          <button
+            onClick={() =>
+              copyCode(
+                "npm install vanilla-ui-gsap",
+              )
+            }
+          >
+            Copy
+          </button>
+        </div>
+
+        <pre>
+          <code>
+            npm install vanilla-ui-gsap
+          </code>
+        </pre>
+      </div>
+
+      {/* USAGE - IMPORTS */}
+      <div className="doc-card">
+        <div className="doc-header">
+          <span>Usage</span>
+
+          <button
+            onClick={() =>
+              copyCode(importsCode)
+            }
+          >
+            Copy Imports
+          </button>
+        </div>
+
+        <pre>
+          <code>{importsCode}</code>
+        </pre>
+      </div>
+
+      {/* USAGE - COMPONENT */}
+      <div className="doc-card">
+        <div className="doc-header">
+          <span>Component</span>
+
+          <button
+            onClick={() =>
+              copyCode(componentCode)
+            }
+          >
+            Copy Component
+          </button>
+        </div>
+
+        <pre>
+          <code>{componentCode}</code>
+        </pre>
+      </div>
+
+    </section>
+  );
+}

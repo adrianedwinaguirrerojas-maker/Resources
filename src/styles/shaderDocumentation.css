@@ -1,0 +1,848 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+  --mp-black: #0a0a0f;
+  --mp-ink: #14141c;
+  --mp-gray-dark: #5b5b6b;
+  --mp-gray: #8e8e9e;
+  --mp-gray-light: #e1e1ea;
+  --mp-border: #e8e8f0;
+  --mp-white: #ffffff;
+  --mp-bg-soft: #f6f6fa;
+
+  --mp-accent: #0f2a7a;
+  --mp-accent-2: #1d3b8f;
+  --mp-gradient: linear-gradient(135deg, #0a1f5c 0%, #1d3b8f 100%);
+  --mp-accent-soft: rgba(10, 31, 92, 0.1);
+
+  --mp-code-bg: #0a0f1f;
+  --mp-code-text: #e6e6f2;
+  --mp-code-muted: #7d7d96;
+
+  --mp-radius: 20px;
+  --mp-shadow: 0 1px 2px rgba(10, 10, 15, 0.04),
+    0 8px 24px rgba(10, 10, 15, 0.04);
+}
+
+/* =========================================
+   BASE
+========================================= */
+
+.mp-documentation,
+.mp-documentation * {
+  box-sizing: border-box;
+}
+
+.mp-documentation {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--mp-black);
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.mp-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mp-border);
+  border-radius: var(--mp-radius);
+  background: var(--mp-white);
+  box-shadow: var(--mp-shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mp-card:hover {
+  border-color: #d4d4e2;
+  box-shadow: 0 2px 4px rgba(10, 10, 15, 0.04),
+    0 20px 48px rgba(10, 10, 15, 0.08);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.mp-header {
+  min-height: 60px;
+  padding: 0 16px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--mp-border);
+  background: var(--mp-white);
+}
+
+.mp-header span {
+  position: relative;
+  min-width: 0;
+  padding-left: 16px;
+  overflow: hidden;
+  color: var(--mp-black);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Punto de color antes del título */
+.mp-header span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mp-gradient);
+  box-shadow: 0 0 0 3px rgba(10, 31, 92, 0.12);
+  transform: translateY(-50%);
+}
+
+.mp-header button {
+  flex-shrink: 0;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  background: var(--mp-black);
+  color: var(--mp-white);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.mp-header button:hover {
+  background: var(--mp-gradient);
+  box-shadow: 0 8px 22px rgba(10, 31, 92, 0.4);
+  transform: translateY(-2px);
+}
+
+.mp-header button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* =========================================
+   CODE BLOCK (oscuro)
+========================================= */
+
+.mp-card pre {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px 26px;
+  overflow-x: auto;
+  background: var(--mp-code-bg);
+  scrollbar-width: thin;
+  scrollbar-color: #34344a transparent;
+}
+
+.mp-card pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.mp-card pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mp-card pre::-webkit-scrollbar-thumb {
+  background: #34344a;
+  border-radius: 100px;
+}
+
+.mp-card code {
+  color: var(--mp-code-text);
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.85;
+  white-space: pre;
+  user-select: text;
+}
+
+/* =========================================
+   PREVIEW (oscuro, para que el glow brille)
+========================================= */
+
+.mp-preview {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(46, 90, 210, 0.22) 0%,
+      transparent 55%
+    ),
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    #060a17;
+  background-size:
+    100% 100%,
+    22px 22px,
+    100% 100%;
+}
+
+.mp-preview > * {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex-shrink: 1;
+}
+
+/* =========================================
+   LOGOS NEGROS / BLANCOS (currentColor)
+   Se ven blancos sobre el fondo oscuro de la vista previa.
+========================================= */
+
+.mp-preview {
+  color: #ffffff;
+}
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.mp-control {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 26px;
+  border: 1px solid var(--mp-border);
+  border-radius: var(--mp-radius);
+  background: var(--mp-white);
+  box-shadow: var(--mp-shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mp-control:hover {
+  border-color: #d4d4e2;
+}
+
+.mp-control h3 {
+  margin: 0;
+  color: var(--mp-black);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mp-control-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Valor actual como "pill" */
+.mp-control-title span {
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================
+   RANGE
+========================================= */
+
+.mp-control input[type="range"] {
+  width: 100%;
+  height: 6px;
+  margin: 6px 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 100px;
+  background: var(--mp-gray-light);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mp-control input[type="range"]::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 4px solid var(--mp-white);
+  border-radius: 50%;
+  background: var(--mp-gradient);
+  box-shadow:
+    0 0 0 1px rgba(10, 31, 92, 0.35),
+    0 4px 12px rgba(10, 31, 92, 0.45);
+  cursor: grab;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mp-control input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 6px var(--mp-accent-soft),
+    0 4px 14px rgba(10, 31, 92, 0.55);
+}
+
+.mp-control input[type="range"]:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.mp-control input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--mp-white);
+  border-radius: 50%;
+  background: var(--mp-accent);
+  box-shadow:
+    0 0 0 1px rgba(10, 31, 92, 0.35),
+    0 4px 12px rgba(10, 31, 92, 0.45);
+  cursor: grab;
+}
+
+.mp-control input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 100px;
+  background: var(--mp-gray-light);
+}
+
+.mp-control input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 100px;
+  background: var(--mp-gradient);
+}
+
+/* =========================================
+   BUTTONS (Glow effect / Auto)
+========================================= */
+
+.mp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mp-buttons > button {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--mp-border);
+  border-radius: 100px;
+  background: var(--mp-white);
+  color: var(--mp-black);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Indicador (LED) antes del texto */
+.mp-buttons > button:first-child::before,
+.mp-buttons > button.mp-toggle::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mp-gray-light);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mp-buttons > button:hover:not(:disabled) {
+  border-color: var(--mp-black);
+  transform: translateY(-2px);
+}
+
+.mp-buttons > button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Glow encendido */
+.mp-buttons > button.active {
+  border-color: transparent;
+  background: var(--mp-gradient);
+  color: var(--mp-white);
+  box-shadow:
+    0 8px 24px rgba(10, 31, 92, 0.45),
+    0 0 0 4px var(--mp-accent-soft);
+}
+
+.mp-buttons > button.active:hover {
+  border-color: transparent;
+}
+
+.mp-buttons > button.active::before {
+  background: var(--mp-white);
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9);
+}
+
+.mp-buttons > button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   COLOR PICKER
+========================================= */
+
+.mp-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px 0 8px;
+  border: 1px solid var(--mp-border);
+  border-radius: 100px;
+  background: var(--mp-bg-soft);
+  color: var(--mp-gray-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.mp-color:hover {
+  border-color: var(--mp-black);
+  background: var(--mp-white);
+}
+
+.mp-color input[type="color"] {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  order: -1;
+  box-shadow:
+    0 0 0 2px var(--mp-white),
+    0 0 0 3px var(--mp-gray-light);
+  transition: transform 0.2s ease;
+}
+
+.mp-color input[type="color"]:hover {
+  transform: scale(1.1);
+}
+
+.mp-color input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.mp-color input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.mp-color input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.mp-color span {
+  color: var(--mp-black);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* =========================================
+   RESPONSIVE DOCUMENTATION
+========================================= */
+
+.mp-responsive {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mp-responsive-info {
+  padding: 28px 26px 10px;
+}
+
+.mp-responsive-info h3 {
+  margin: 0;
+  color: var(--mp-black);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mp-responsive-info p {
+  max-width: 650px;
+  margin: 10px 0 0;
+  color: var(--mp-gray-dark);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mp-responsive-info strong {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   RESPONSIVE EXAMPLES
+========================================= */
+
+.mp-example {
+  width: auto;
+  min-width: 0;
+  margin: 18px;
+  overflow: hidden;
+  border: 1px solid var(--mp-border);
+  border-radius: 16px;
+  background: var(--mp-white);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mp-example:hover {
+  border-color: #cfcfe0;
+  box-shadow: 0 12px 32px rgba(10, 10, 15, 0.07);
+}
+
+.mp-example .mp-header {
+  min-height: 56px;
+  padding: 0 14px 0 18px;
+}
+
+.mp-example pre {
+  padding: 22px 24px;
+}
+
+.mp-example code {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mp-description {
+  margin: 0;
+  padding: 18px 24px 22px;
+  color: var(--mp-gray-dark);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mp-description strong {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   FOCUS
+========================================= */
+
+.mp-header button:focus-visible,
+.mp-buttons > button:focus-visible,
+.mp-color:focus-within,
+.mp-control input[type="range"]:focus-visible {
+  outline: 2px solid var(--mp-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-documentation *,
+  .mp-documentation *::before {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .mp-documentation {
+    padding: 32px 0 60px;
+    gap: 18px;
+  }
+
+  .mp-card,
+  .mp-control {
+    border-radius: 18px;
+  }
+
+  .mp-preview {
+    min-height: 350px;
+    padding: 35px 25px;
+  }
+
+  .mp-control {
+    padding: 20px;
+  }
+
+  .mp-card pre {
+    padding: 20px;
+  }
+
+  .mp-card code {
+    font-size: 12px;
+  }
+
+  .mp-responsive-info {
+    padding: 24px 20px 8px;
+  }
+
+  .mp-responsive-info h3 {
+    font-size: 16px;
+  }
+
+  .mp-responsive-info p,
+  .mp-description {
+    font-size: 12px;
+  }
+
+  .mp-example {
+    margin: 14px;
+    border-radius: 14px;
+  }
+
+  .mp-example pre {
+    padding: 18px;
+  }
+
+  .mp-example code {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .mp-documentation {
+    padding: 20px 0 45px;
+    gap: 14px;
+  }
+
+  .mp-card,
+  .mp-control {
+    border-radius: 16px;
+  }
+
+  .mp-header {
+    min-height: 54px;
+    padding: 0 12px 0 16px;
+    gap: 8px;
+  }
+
+  .mp-header span {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .mp-header button {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 10px;
+  }
+
+  .mp-preview {
+    min-height: 280px;
+    padding: 25px 12px;
+  }
+
+  /* El tamaño elegido puede ser grande, pero la vista previa
+     no puede pasar del espacio disponible en el celular. */
+  .mp-preview > * {
+    width: auto;
+    height: auto;
+    max-width: 85%;
+    max-height: 85%;
+  }
+
+  .mp-control {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .mp-control h3 {
+    font-size: 11px;
+  }
+
+  .mp-control-title span {
+    font-size: 10px;
+  }
+
+  .mp-buttons {
+    gap: 8px;
+  }
+
+  .mp-buttons > button {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 11px;
+  }
+
+  .mp-color {
+    flex: 1 1 100%;
+    min-height: 42px;
+  }
+
+  .mp-card pre {
+    padding: 16px;
+  }
+
+  .mp-card code {
+    font-size: 11px;
+  }
+
+  .mp-responsive-info {
+    padding: 20px 16px 8px;
+  }
+
+  .mp-responsive-info h3 {
+    font-size: 15px;
+  }
+
+  .mp-responsive-info p,
+  .mp-description {
+    font-size: 11.5px;
+  }
+
+  .mp-example {
+    margin: 10px;
+    border-radius: 12px;
+  }
+
+  .mp-example .mp-header {
+    min-height: 50px;
+    padding: 0 10px 0 14px;
+  }
+
+  .mp-example pre {
+    padding: 14px;
+  }
+
+  .mp-example code {
+    font-size: 10px;
+  }
+
+  .mp-description {
+    padding: 14px 16px 18px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .mp-preview {
+    min-height: 245px;
+    padding: 20px 10px;
+  }
+
+  .mp-preview > * {
+    max-width: 82%;
+    max-height: 82%;
+  }
+
+  .mp-header span {
+    font-size: 9px;
+  }
+
+  .mp-card code,
+  .mp-example code {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   MAPAS: el svg puede ser más ancho que la vista previa
+========================================= */
+
+.mp-preview > * {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mp-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mp-buttons > button.mp-toggle {
+  padding-left: 18px;
+}

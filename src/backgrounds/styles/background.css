@@ -1,0 +1,58 @@
+/* =========================================
+   BACKGROUND — se adapta al tamaño de su contenedor
+   (el contenedor debe tener alto: el fondo ocupa el 100%)
+========================================= */
+
+.bg-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  overflow: hidden;
+  background: #0a0b12;
+  color: #ffffff;
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+.bg-bg,
+.bg-bg * {
+  box-sizing: border-box;
+}
+
+/* Fondo de toda la página, detrás del contenido */
+.bg-bg--fixed {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.bg-bg__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bg-bg__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-bg__error {
+  position: absolute;
+  inset: auto 12px 8px 12px;
+  z-index: 2;
+  margin: 0;
+  color: #fca5a5;
+  font-size: 11px;
+  line-height: 1.3;
+}

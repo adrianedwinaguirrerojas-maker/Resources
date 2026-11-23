@@ -1,0 +1,28 @@
+/* Paleta azul (por defecto) */
+:root {
+  --color-1: #F8FAFC;
+  --color-2: #E2E8F0;
+  --color-3: #3B82F6;
+  --color-4: #1E40AF;
+  --color-5: #0F172A;
+}
+
+/* Paleta pizarra (activar con data-theme="slate" en <html>) */
+:root[data-theme="slate"] {
+  --color-1: #FFFFFF;
+  --color-2: #F1F3F5;
+  --color-3: #6C7A89;
+  --color-4: #2C3E50;
+  --color-5: #1A252F;
+}
+
+/* Tokens semánticos — base negra, funcionan con cualquiera de las dos paletas */
+:root {
+  --bg: color-mix(in srgb, var(--color-5) 18%, #000);
+  --surface: color-mix(in srgb, var(--color-5) 55%, #000);
+  --text: var(--color-1);
+  --text-muted: color-mix(in srgb, var(--color-1) 58%, transparent);
+  --accent: var(--color-3);
+  --deep: var(--color-4);
+  --border: color-mix(in srgb, var(--color-1) 14%, transparent);
+}

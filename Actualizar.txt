@@ -1,0 +1,11 @@
+npm run build
+npm pack
+
+
+
+
+
+
+/////
+
+npm install "../page/page-1.0.0.tgz"

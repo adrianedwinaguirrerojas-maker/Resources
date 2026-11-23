@@ -1,0 +1,174 @@
+"use client";
+
+import { cn } from "../cn";
+import { withPlayback } from "../playback";
+import type { Variants } from "motion/react";
+import {
+ LazyMotion,
+ domMin,
+ m,
+ useAnimation,
+ useReducedMotion,
+} from "motion/react";
+import {
+ forwardRef,
+ useCallback,
+ useImperativeHandle,
+ useRef,
+ type HTMLAttributes,
+} from "react";
+
+export interface FileLockIconHandle {
+ startAnimation: () => void;
+ stopAnimation: () => void;
+}
+
+export interface FileLockIconProps extends Omit<
+ HTMLAttributes<HTMLDivElement>,
+ | "color"
+ | "onDrag"
+ | "onDragStart"
+ | "onDragEnd"
+ | "onAnimationStart"
+ | "onAnimationEnd"
+ | "onAnimationIteration"
+> {
+ size?: number | string;
+ duration?: number;
+ isAnimated?: boolean;
+ color?: string;
+}
+
+const FileLockIconBase = forwardRef<FileLockIconHandle, FileLockIconProps>(
+ (
+  {
+   onMouseEnter,
+   onMouseLeave,
+   className,
+   size = 24,
+   duration = 1,
+   isAnimated = true,
+   color,
+   ...props
+  },
+  ref,
+ ) => {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+   isControlled.current = true;
+   return {
+    startAnimation: () =>
+     reduced ? controls.start("normal") : controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
+   };
+  });
+
+  const handleEnter = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(e as any);
+   },
+   [controls, reduced, isAnimated, onMouseEnter],
+  );
+
+  const handleLeave = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isControlled.current) controls.start("normal");
+    else onMouseLeave?.(e as any);
+   },
+   [controls, onMouseLeave],
+  );
+
+  const shackleVariants: Variants = {
+   normal: { y: 0 },
+   animate: {
+    y: [0, -2, 0.5, 0],
+    transition: {
+     duration: 0.7 * duration,
+     ease: "easeInOut",
+     times: [0, 0.45, 0.72, 1],
+     delay: 0.1 * duration,
+    },
+   },
+  };
+  const bodyVariants: Variants = {
+   normal: { scaleY: 1 },
+   animate: {
+    scaleY: [1, 1, 0.88, 1],
+    transition: {
+     duration: 0.7 * duration,
+     ease: "easeInOut",
+     times: [0, 0.45, 0.72, 1],
+     delay: 0.1 * duration,
+    },
+   },
+  };
+
+  const popVariants: Variants = {
+   normal: { scale: 1 },
+   animate: {
+    scale: [1, 1.08, 0.98, 1],
+    transition: {
+     duration: 0.6 * duration,
+     ease: "easeInOut",
+     times: [0, 0.4, 0.75, 1],
+    },
+   },
+  };
+
+  return (
+   <LazyMotion features={domMin} strict>
+    <m.div
+     className={cn("inline-flex items-center justify-center", className)}
+     onMouseEnter={handleEnter}
+     onMouseLeave={handleLeave}
+     {...props}
+     style={{ color, ...props.style }}
+    >
+     <m.svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      animate={controls}
+      initial="normal"
+     >
+      <m.g
+       variants={popVariants}
+       style={{ transformBox: "view-box", originX: "12px", originY: "12px" }}
+      >
+       <path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3" />
+       <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+       <m.path d="M9 17v-2a2 2 0 0 0-4 0v2" variants={shackleVariants} />
+       <m.rect
+        width="8"
+        height="5"
+        x="3"
+        y="17"
+        rx="1"
+        variants={bodyVariants}
+        style={{ transformBox: "view-box", originX: "7px", originY: "22px" }}
+       />
+      </m.g>
+     </m.svg>
+    </m.div>
+   </LazyMotion>
+  );
+ },
+);
+
+FileLockIconBase.displayName = "FileLockIconBase";
+/** Versión pública: añade animate / speed / loop / once. */
+const FileLockIcon = withPlayback<FileLockIconProps, FileLockIconHandle>(FileLockIconBase, "FileLockIcon", 0.8);
+FileLockIcon.displayName = "FileLockIcon";
+
+export { FileLockIcon };

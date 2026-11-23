@@ -1,0 +1,851 @@
+ @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   VARIABLES Y BASE
+========================================= */
+
+.flags-page {
+  --flags-bg: #f8fafc;
+  --flags-border: #e2e8f0;
+  --flags-blue: #3b82f6;
+  --flags-blue-dark: #1e40af;
+  --flags-navy: #0f172a;
+  --flags-text: #0f172a;
+  --flags-muted: #64748b;
+  --flags-white: #ffffff;
+
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--flags-bg);
+  color: var(--flags-text);
+  font-family: "Manrope", sans-serif;
+  overflow-x: clip;
+}
+
+.flags-page *,
+.flags-page *::before,
+.flags-page *::after {
+  box-sizing: border-box;
+}
+
+.flags-page img,
+.flags-page svg {
+  max-width: 100%;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+   Conserva el margin-left responsive de .content
+========================================= */
+
+.flags-page .flags-content {
+  flex: 1 1 0%;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+
+  /* No utilizar margin: 0 aquí.
+     El margen izquierdo lo controla el CSS global de .content. */
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+
+  padding: 55px 45px 60px;
+  overflow-wrap: anywhere;
+}
+
+.flags-page .flags-intro {
+  width: 100%;
+  max-width: 850px;
+  min-width: 0;
+}
+
+.flags-page .flags-eyebrow {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: var(--flags-blue-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+.flags-page .flags-intro h1 {
+  margin: 0;
+  color: var(--flags-navy);
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.flags-page .flags-intro h1 span {
+  color: var(--flags-blue);
+}
+
+.flags-page .flags-intro > p {
+  max-width: 570px;
+  margin: 24px 0 0;
+  color: var(--flags-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
+
+.flags-page .flags-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  min-width: 0;
+  margin-top: 38px;
+}
+
+.flags-page .flags-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin-right: 30px;
+  margin-bottom: 12px;
+  padding-right: 30px;
+  border-right: 1px solid var(--flags-border);
+}
+
+.flags-page .flags-stat:last-child {
+  border-right: 0;
+}
+
+.flags-page .flags-stat strong {
+  color: var(--flags-navy);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.flags-page .flags-stat span {
+  color: var(--flags-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   BIBLIOTECA DE BANDERAS
+========================================= */
+
+.flags-page .flags-library {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 66px;
+}
+
+.flags-page .flags-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.flags-page .flags-section-heading > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flags-page .flags-section-heading .flags-eyebrow {
+  margin-bottom: 8px;
+}
+
+.flags-page .flags-section-heading h2 {
+  margin: 0;
+  color: var(--flags-navy);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.flags-page .flags-result-count {
+  max-width: 100%;
+  padding-bottom: 5px;
+  color: var(--flags-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FILTROS POR CONTINENTE
+========================================= */
+
+.flags-page .continent-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--flags-border);
+}
+
+.flags-page .continent-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 39px;
+  padding: 0 14px;
+  border: 1px solid var(--flags-border);
+  border-radius: 9px;
+  background: var(--flags-white);
+  color: var(--flags-navy);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.flags-page .continent-buttons button:hover {
+  border-color: var(--flags-blue);
+  transform: translateY(-1px);
+}
+
+.flags-page .continent-buttons button.active {
+  border-color: var(--flags-navy);
+  background: var(--flags-navy);
+  color: var(--flags-white);
+}
+
+.flags-page .continent-buttons button > span {
+  color: inherit;
+  opacity: 0.65;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.flags-page .country-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  margin: 28px 0 32px;
+}
+
+.flags-page .flags-search-icon {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--flags-muted);
+  pointer-events: none;
+}
+
+.flags-page .country-search input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 70px 0 45px;
+  border: 1px solid var(--flags-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--flags-white);
+  color: var(--flags-navy);
+  font-family: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.flags-page .country-search input::placeholder {
+  color: #94a3b8;
+}
+
+.flags-page .country-search input:focus {
+  border-color: var(--flags-blue);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 12%);
+}
+
+.flags-page .flags-clear-search {
+  position: absolute;
+  right: 10px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--flags-blue-dark);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.flags-page .flags-clear-search:hover {
+  background: #eff6ff;
+}
+
+/* =========================================
+   ENCABEZADO DE LA CUADRÍCULA
+========================================= */
+
+.flags-page .flags-grid-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.flags-page .flags-grid-heading h3 {
+  min-width: 0;
+  margin: 0;
+  color: var(--flags-navy);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.flags-page .flags-grid-heading > span {
+  color: var(--flags-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CUADRÍCULA DE PAÍSES
+========================================= */
+
+.flags-page .country-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(185px, 100%), 1fr)
+  );
+  gap: 13px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.flags-page .country-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--flags-border);
+  border-radius: 12px;
+  background: var(--flags-white);
+  color: var(--flags-navy);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.flags-page .country-card:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 7%);
+}
+
+/* =========================================
+   IMAGEN DE LA BANDERA
+========================================= */
+
+.flags-page .country-flag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 132px;
+  padding: 25px;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+  background-size: 18px 18px;
+  background-position:
+    0 0,
+    0 9px,
+    9px -9px,
+    -9px 0;
+}
+
+.flags-page .country-flag > * {
+  display: block;
+  width: 100%;
+  max-width: 145px;
+  max-height: 82px;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.flags-page .country-card:hover .country-flag > * {
+  transform: scale(1.055);
+}
+
+/* =========================================
+   NOMBRE DEL PAÍS
+========================================= */
+
+.flags-page .country-card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--flags-border);
+}
+
+.flags-page .country-card-info > span:first-child {
+  min-width: 0;
+  color: var(--flags-navy);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.flags-page .country-card-arrow {
+  flex-shrink: 0;
+  color: var(--flags-blue);
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.flags-page .country-card:hover .country-card-arrow {
+  transform: translate(2px, -2px);
+}
+
+.flags-page .country-card > span {
+  min-width: 0;
+}
+
+/* =========================================
+   ESTADO SIN RESULTADOS
+========================================= */
+
+.flags-page .flags-empty {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 48px 20px;
+  border: 1px dashed var(--flags-border);
+  border-radius: 12px;
+  background: var(--flags-white);
+  text-align: center;
+}
+
+.flags-page .flags-empty-symbol {
+  color: var(--flags-blue);
+  font-size: 32px;
+}
+
+.flags-page .flags-empty h3 {
+  margin: 12px 0 8px;
+  color: var(--flags-navy);
+  font-size: 18px;
+}
+
+.flags-page .flags-empty p {
+  margin: 0;
+  color: var(--flags-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.flags-page .flags-empty button {
+  margin-top: 18px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--flags-navy);
+  color: var(--flags-white);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.flags-page .flags-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--flags-border);
+  color: var(--flags-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.flags-page .flags-footer span:first-child {
+  color: var(--flags-navy);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================
+   BOTÓN VOLVER Y DOCUMENTACIÓN
+========================================= */
+
+.flags-page .flags-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 40px;
+  margin-bottom: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--flags-border);
+  border-radius: 9px;
+  background: var(--flags-white);
+  color: var(--flags-navy);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.flags-page .flags-back:hover {
+  border-color: var(--flags-navy);
+  background: var(--flags-navy);
+  color: var(--flags-white);
+}
+
+.flags-page .flags-detail-intro {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flags-page .flags-detail-intro h1 {
+  font-size: clamp(40px, 6vw, 70px);
+  overflow-wrap: anywhere;
+}
+
+.flags-page .flags-documentation {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 38px;
+}
+
+.flags-page .flags-documentation > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.flags-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.flags-page pre code {
+  overflow-wrap: normal;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.flags-page button:focus-visible {
+  outline: 3px solid rgb(59 130 246 / 55%);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   PANTALLAS MEDIANAS
+========================================= */
+
+@media (max-width: 1000px) {
+  .flags-page .flags-content {
+    padding: 35px 24px 40px;
+  }
+
+  .flags-page .country-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(165px, 100%), 1fr)
+    );
+  }
+
+  .flags-page .flags-library {
+    margin-top: 52px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .flags-page .flags-content {
+    padding: 30px 20px 35px;
+  }
+
+  .flags-page .flags-intro h1 {
+    font-size: clamp(42px, 9vw, 65px);
+  }
+
+  .flags-page .flags-library {
+    margin-top: 45px;
+  }
+
+  .flags-page .flags-stat {
+    margin-right: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 700px) {
+  .flags-page .flags-content {
+    padding: 28px 18px 35px;
+  }
+
+  .flags-page .flags-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .flags-page .flags-grid-heading {
+    align-items: flex-start;
+  }
+
+  .flags-page .country-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .flags-page .country-flag {
+    height: 112px;
+    padding: 20px;
+  }
+
+  .flags-page .country-card-info {
+    gap: 7px;
+    padding: 11px;
+  }
+
+  .flags-page .flags-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+  .flags-page .flags-content {
+    padding: 26px 14px 30px;
+  }
+
+  .flags-page .flags-intro h1 {
+    font-size: clamp(38px, 11vw, 55px);
+    letter-spacing: -0.065em;
+  }
+
+  .flags-page .flags-intro > p {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .flags-page .flags-eyebrow {
+    font-size: 9px;
+  }
+
+  .flags-page .flags-stats {
+    margin-top: 28px;
+  }
+
+  .flags-page .flags-stat {
+    margin-right: 15px;
+    padding-right: 15px;
+  }
+
+  .flags-page .flags-stat strong {
+    font-size: 20px;
+  }
+
+  .flags-page .flags-stat span {
+    font-size: 10px;
+  }
+
+  .flags-page .flags-library {
+    margin-top: 38px;
+  }
+
+  .flags-page .flags-section-heading {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .flags-page .flags-section-heading h2 {
+    font-size: 24px;
+  }
+
+  .flags-page .flags-result-count {
+    font-size: 10px;
+  }
+
+  .flags-page .continent-buttons {
+    gap: 7px;
+    padding-bottom: 20px;
+  }
+
+  .flags-page .continent-buttons button {
+    min-height: 35px;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .flags-page .country-search {
+    margin: 22px 0 25px;
+  }
+
+  .flags-page .country-search input {
+    height: 45px;
+    padding-right: 60px;
+    font-size: 11px;
+  }
+
+  .flags-page .flags-grid-heading h3 {
+    font-size: 14px;
+  }
+
+  .flags-page .country-grid {
+    gap: 8px;
+  }
+
+  .flags-page .country-flag {
+    height: 95px;
+    padding: 13px;
+  }
+
+  .flags-page .country-flag > * {
+    max-width: 105px;
+    max-height: 65px;
+  }
+
+  .flags-page .country-card-info {
+    min-height: 49px;
+    padding: 9px;
+  }
+
+  .flags-page .country-card-info > span:first-child {
+    font-size: 10px;
+  }
+
+  .flags-page .flags-footer {
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 35px;
+  }
+
+  .flags-page .flags-back {
+    margin-bottom: 28px;
+  }
+
+  .flags-page .flags-documentation {
+    margin-top: 24px;
+  }
+}
+
+/* =========================================
+   MÓVILES MUY ESTRECHOS
+========================================= */
+
+@media (max-width: 350px) {
+  .flags-page .flags-content {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .flags-page .country-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flags-page .country-flag {
+    height: 125px;
+  }
+
+  .flags-page .country-flag > * {
+    max-width: 140px;
+  }
+
+  .flags-page .flags-stat {
+    margin-right: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* =========================================
+   REDUCIR MOVIMIENTO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .flags-page *,
+  .flags-page *::before,
+  .flags-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,167 @@
+"use client";
+
+import { cn } from "../cn";
+import { withPlayback } from "../playback";
+import type { Variants } from "motion/react";
+import {
+ LazyMotion,
+ domMin,
+ m,
+ useAnimation,
+ useReducedMotion,
+} from "motion/react";
+import {
+ forwardRef,
+ useCallback,
+ useImperativeHandle,
+ useRef,
+ type HTMLAttributes,
+} from "react";
+export interface CloudLightningIconHandle {
+ startAnimation: () => void;
+ stopAnimation: () => void;
+}
+
+export interface CloudLightningIconProps extends Omit<
+ HTMLAttributes<HTMLDivElement>,
+ | "color"
+ | "onDrag"
+ | "onDragStart"
+ | "onDragEnd"
+ | "onAnimationStart"
+ | "onAnimationEnd"
+ | "onAnimationIteration"
+> {
+ size?: number | string;
+ duration?: number;
+ isAnimated?: boolean;
+ color?: string;
+}
+
+const CloudLightningIconBase = forwardRef<
+ CloudLightningIconHandle,
+ CloudLightningIconProps
+>(
+ (
+  {
+   onMouseEnter,
+   onMouseLeave,
+   className,
+   size = 24,
+   duration = 1,
+   isAnimated = true,
+   color,
+   ...props
+  },
+  ref,
+ ) => {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+   isControlled.current = true;
+   return {
+    startAnimation: () =>
+     reduced ? controls.start("normal") : controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
+   };
+  });
+
+  const handleEnter = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(e as any);
+   },
+   [controls, reduced, isAnimated, onMouseEnter],
+  );
+
+  const handleLeave = useCallback(
+   (e?: React.MouseEvent<HTMLDivElement>) => {
+    if (!isControlled.current) controls.start("normal");
+    else onMouseLeave?.(e as any);
+   },
+   [controls, onMouseLeave],
+  );
+
+  const cloudVariants: Variants = {
+   normal: { scale: 1 },
+   animate: {
+    scale: [1, 1.05, 0.98, 1],
+    transition: {
+     duration: 0.6 * duration,
+     ease: "easeInOut",
+     times: [0, 0.35, 0.7, 1],
+     delay: 0.25 * duration,
+    },
+   },
+  };
+
+  const boltVariants: Variants = {
+   normal: { strokeDashoffset: 0, opacity: 1 },
+   animate: {
+    strokeDashoffset: [17, 0],
+    opacity: [0, 1, 0.3, 1],
+    transition: {
+     strokeDashoffset: {
+      duration: 0.3 * duration,
+      ease: "easeOut",
+      delay: 0.1 * duration,
+     },
+     opacity: {
+      duration: 0.7 * duration,
+      ease: "easeInOut",
+      times: [0, 0.43, 0.7, 1],
+      delay: 0.1 * duration,
+     },
+    },
+   },
+  };
+
+  return (
+   <LazyMotion features={domMin} strict>
+    <m.div
+     className={cn("inline-flex items-center justify-center", className)}
+     onMouseEnter={handleEnter}
+     onMouseLeave={handleLeave}
+     {...props}
+     style={{ color, ...props.style }}
+    >
+     <m.svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      animate={controls}
+      initial="normal"
+     >
+      <m.path
+       d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"
+       variants={cloudVariants}
+       style={{ transformBox: "view-box", originX: "12px", originY: "10px" }}
+      />
+      <m.path
+       d="m13 12-3 5h4l-3 5"
+       strokeDasharray="17"
+       strokeDashoffset="0"
+       variants={boltVariants}
+      />
+     </m.svg>
+    </m.div>
+   </LazyMotion>
+  );
+ },
+);
+
+CloudLightningIconBase.displayName = "CloudLightningIconBase";
+/** Versión pública: añade animate / speed / loop / once. */
+const CloudLightningIcon = withPlayback<CloudLightningIconProps, CloudLightningIconHandle>(CloudLightningIconBase, "CloudLightningIcon", 0.85);
+CloudLightningIcon.displayName = "CloudLightningIcon";
+
+export { CloudLightningIcon };

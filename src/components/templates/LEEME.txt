@@ -1,0 +1,33 @@
+PLANTILLAS WEB — 6 páginas completas hechas con React + CSS + GSAP (sin archivos .html)
+
+Qué trae la galería:
+  • Ver en vivo     → abre la plantilla a pantalla completa (Esc para cerrar)
+  • Ver código      → pestañas con el .tsx y el .css, con botón "Copiar archivo" y "Copiar todo"
+  • Descargar .zip  → cada plantilla (o todas) con su componente, estilos, page.tsx de ejemplo y LEEME
+
+INSTALACIÓN
+1) Instala las dependencias:      npm install gsap lenis
+2) Copia  components/templates/   dentro de tu carpeta components.
+3) Copia  public/templates/       dentro de tu carpeta public   (son las vistas previas .jpg)
+4) Copia  scripts/                a la raíz del proyecto.
+5) En tu index.ts grande agrega UNA línea:
+
+      export * from "./components/templates";
+
+6) Copia  templates-page/page.tsx  a tu app (por ejemplo app/templates/page.tsx).
+   Revisa los 3 imports: "page", "../components/Sidebar" y "page/dist/index.css".
+
+SI EDITAS UNA PLANTILLA
+La galería muestra el código desde  components/templates/sources.generated.ts  (un archivo generado).
+Después de editar un .tsx o .css, ejecuta:
+
+      node scripts/gen-template-sources.mjs
+
+y el código que se muestra, se copia y se descarga se actualiza solo.
+
+USAR UNA PLANTILLA COMO PÁGINA
+      import NoirTemplate from "@/components/templates/noir/NoirTemplate";
+      export default function Page() { return <NoirTemplate />; }
+
+Plantillas:  noir · nova · verdant · magnus (usa lenis) · studio · monochrome
+Todos los estilos van con prefijo (.tpl-noir, .tpl-nova…), así que no afectan al resto de tu web.

@@ -1,0 +1,11 @@
+"use client";
+
+import type { SVGProps } from "react";
+
+export default function IconTwitchSolid(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1em" height="1em" fill="#EF4444" role="img" aria-label="Twitch" {...props}>
+      <path d="M57.143 0 0 142.857v542.857h171.429V800h114.285L400 685.714h142.857l200-200V0zm314.286 428.571h-85.715V198.214h85.715zm200 0h-85.715V198.214h85.715z" transform="translate(128 112)"/>
+    </svg>
+  );
+}
