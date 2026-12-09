@@ -277853,7 +277853,7 @@ function LoaderDocumentation({
   loaderName = "LoaderSlosh",
   preset: preset60,
   importFrom = "@/components/loaders",
-  installCode = "npm install vanilla-ui-gsap"
+  installCode = "npm install @resourcess/resources"
 }) {
   const defaults = useMemo19(() => {
     const d = {};
@@ -277919,9 +277919,9 @@ function LoaderDocumentation({
     paused,
     duration
   };
-  const importsCode = `import { ${loaderName} } from "${importFrom}";
+  const importsCode = `import { ${loaderName} } from "@resourcess/resources";
 
-import "page/dist/index.css";`;
+import "@resourcess/resources/dist/index.css";`;
   const componentCode = useMemo19(() => {
     const props = [`style={{ width: ${width} }}`];
     if (mode === "manual") props.push(`progress={${manual}}`);
