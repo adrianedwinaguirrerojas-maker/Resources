@@ -217966,13 +217966,13 @@ function SvgDocumentation({
   };
   const importsCode = useMemo(() => {
     const glowImport = glow ? "  GlowSvg,\n" : "";
-    return `import "page/dist/index.css";
+    return `import "@resourcess/resources/dist/index.css";
 
 import {
   AnimatedSvg,
   SvgWrapper,
 ${glowImport}  ${componentName},
-} from "page";`;
+} from "@resourcess/resources";`;
   }, [componentName, glow]);
   const componentCode = useMemo(() => {
     const radius = typeof borderRadius === "number" ? `{${borderRadius}}` : `"${borderRadius}"`;
@@ -218391,12 +218391,29 @@ ${inner}
             "button",
             {
               type: "button",
-              onClick: () => copyCode("npm install vanilla-ui-gsap"),
+              onClick: () => copyCode("npm install @resourcess/resources"),
               children: "Copy"
             }
           )
         ] }),
-        /* @__PURE__ */ jsx4("pre", { children: /* @__PURE__ */ jsx4("code", { children: "npm install vanilla-ui-gsap" }) })
+        /* @__PURE__ */ jsx4("pre", { children: /* @__PURE__ */ jsx4("code", { children: "npm install @resourcess/resources" }) })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "doc-card", children: [
+        /* @__PURE__ */ jsxs("div", { className: "doc-header", children: [
+          /* @__PURE__ */ jsxs("div", { className: "doc-heading", children: [
+            /* @__PURE__ */ jsx4("span", { children: "Update" }),
+            /* @__PURE__ */ jsx4("p", { children: "Update the package" })
+          ] }),
+          /* @__PURE__ */ jsx4(
+            "button",
+            {
+              type: "button",
+              onClick: () => copyCode("npm update @resourcess/resources"),
+              children: "Copy"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsx4("pre", { children: /* @__PURE__ */ jsx4("code", { children: "npm update @resourcess/resources" }) })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "doc-card", children: [
         /* @__PURE__ */ jsxs("div", { className: "doc-header", children: [
@@ -242786,7 +242803,8 @@ import {
 import gsap4 from "gsap";
 import { Fragment, jsx as jsx610, jsxs as jsxs606 } from "react/jsx-runtime";
 var DEFAULT_SIZE = 128;
-var INSTALL_COMMAND = "npm install vanilla-ui-gsap";
+var INSTALL_COMMAND = "npm install @resourcess/resources";
+var UPDATE_COMMAND = "npm update @resourcess/resources";
 function FileIconDocumentation({
   icon: Icon,
   iconName = "FileIcon"
@@ -242825,10 +242843,10 @@ function FileIconDocumentation({
     return () => context.revert();
   }, []);
   const importsCode = useMemo2(() => {
-    const css = `import "page/dist/index.css";
+    const css = `import "@resourcess/resources/dist/index.css";
 
 `;
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "page";` : `${css}import { ${iconName} } from "page";`;
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";` : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow]);
   const componentCode = useMemo2(() => {
     const icon = `<${iconName} width={${size}} height={${size}} />`;
@@ -243039,6 +243057,13 @@ function FileIconDocumentation({
         /* @__PURE__ */ jsx610("button", { type: "button", onClick: () => copyCode(INSTALL_COMMAND), children: "Copy command" })
       ] }),
       /* @__PURE__ */ jsx610("pre", { children: /* @__PURE__ */ jsx610("code", { children: INSTALL_COMMAND }) })
+    ] }),
+    /* @__PURE__ */ jsxs606("div", { className: "fi-card", children: [
+      /* @__PURE__ */ jsxs606("div", { className: "fi-header", children: [
+        /* @__PURE__ */ jsx610("span", { children: "Update" }),
+        /* @__PURE__ */ jsx610("button", { type: "button", onClick: () => copyCode(UPDATE_COMMAND), children: "Copy command" })
+      ] }),
+      /* @__PURE__ */ jsx610("pre", { children: /* @__PURE__ */ jsx610("code", { children: UPDATE_COMMAND }) })
     ] }),
     /* @__PURE__ */ jsxs606("div", { className: "fi-card", children: [
       /* @__PURE__ */ jsxs606("div", { className: "fi-header", children: [
@@ -244675,10 +244700,10 @@ function SocialIconDocumentation({
   const [pulse, setPulse] = useState3(false);
   const glowColor = customColor != null ? customColor : autoColor;
   const importsCode = useMemo3(() => {
-    const css = `import "page/dist/index.css";
+    const css = `import "@resourcess/resources/dist/index.css";
 
 `;
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "page";` : `${css}import { ${iconName} } from "page";`;
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";` : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow]);
   const sectionRef = useRef5(null);
   useEffect5(() => {
@@ -244863,9 +244888,16 @@ function SocialIconDocumentation({
     /* @__PURE__ */ jsxs679("div", { className: "si-card", children: [
       /* @__PURE__ */ jsxs679("div", { className: "si-header", children: [
         /* @__PURE__ */ jsx684("span", { children: "Installation" }),
-        /* @__PURE__ */ jsx684("button", { onClick: () => copyCode("npm install vanilla-ui-gsap"), children: "Copy" })
+        /* @__PURE__ */ jsx684("button", { onClick: () => copyCode("npm install @resourcess/resources"), children: "Copy" })
       ] }),
-      /* @__PURE__ */ jsx684("pre", { children: /* @__PURE__ */ jsx684("code", { children: "npm install vanilla-ui-gsap" }) })
+      /* @__PURE__ */ jsx684("pre", { children: /* @__PURE__ */ jsx684("code", { children: "npm install @resourcess/resources" }) })
+    ] }),
+    /* @__PURE__ */ jsxs679("div", { className: "si-card", children: [
+      /* @__PURE__ */ jsxs679("div", { className: "si-header", children: [
+        /* @__PURE__ */ jsx684("span", { children: "Update" }),
+        /* @__PURE__ */ jsx684("button", { onClick: () => copyCode("npm update @resourcess/resources"), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsx684("pre", { children: /* @__PURE__ */ jsx684("code", { children: "npm update @resourcess/resources" }) })
     ] }),
     /* @__PURE__ */ jsxs679("div", { className: "si-card", children: [
       /* @__PURE__ */ jsxs679("div", { className: "si-header", children: [
@@ -249433,10 +249465,10 @@ function BrandIconDocumentation({
     return () => ctx.revert();
   }, []);
   const importsCode = useMemo4(() => {
-    const css = `import "page/dist/index.css";
+    const css = `import "@resourcess/resources/dist/index.css";
 
 `;
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "page";` : `${css}import { ${iconName} } from "page";`;
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";` : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow]);
   const componentCode = useMemo4(() => {
     const icon = `<${iconName} width={${size}} height={${size}} />`;
@@ -249595,9 +249627,16 @@ function BrandIconDocumentation({
     /* @__PURE__ */ jsxs680("div", { className: "bi-card", children: [
       /* @__PURE__ */ jsxs680("div", { className: "bi-header", children: [
         /* @__PURE__ */ jsx687("span", { children: "Installation" }),
-        /* @__PURE__ */ jsx687("button", { onClick: () => copyCode("npm install vanilla-ui-gsap"), children: "Copy" })
+        /* @__PURE__ */ jsx687("button", { onClick: () => copyCode("npm install @resourcess/resources"), children: "Copy" })
       ] }),
-      /* @__PURE__ */ jsx687("pre", { children: /* @__PURE__ */ jsx687("code", { children: "npm install vanilla-ui-gsap" }) })
+      /* @__PURE__ */ jsx687("pre", { children: /* @__PURE__ */ jsx687("code", { children: "npm install @resourcess/resources" }) })
+    ] }),
+    /* @__PURE__ */ jsxs680("div", { className: "bi-card", children: [
+      /* @__PURE__ */ jsxs680("div", { className: "bi-header", children: [
+        /* @__PURE__ */ jsx687("span", { children: "Update" }),
+        /* @__PURE__ */ jsx687("button", { onClick: () => copyCode("npm update @resourcess/resources"), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsx687("pre", { children: /* @__PURE__ */ jsx687("code", { children: "npm update @resourcess/resources" }) })
     ] }),
     /* @__PURE__ */ jsxs680("div", { className: "bi-card", children: [
       /* @__PURE__ */ jsxs680("div", { className: "bi-header", children: [
@@ -272066,7 +272105,7 @@ function IconDocumentation({
   icon: Icon,
   iconName = "Icon",
   animated = false,
-  importPath = "animated/lucide",
+  importPath = "@resourcess/resources",
   seconds = 0.8
 }) {
   var _a;
@@ -272155,15 +272194,15 @@ function IconDocumentation({
   const AnimatedIcon = Icon;
   const mode = !animate ? "Off" : loop ? "Loop" : once ? "Once" : "Hover";
   const importsCode = useMemo5(() => {
-    const css = `import "page/dist/index.css";
+    const css = `import "@resourcess/resources/dist/index.css";
 
 `;
     if (animated) {
-      const icon = `import { ${iconName} } from "page/${importPath}";`;
-      return glow ? `${css}import { GlowSvg } from "page";
+      const icon = `import { ${iconName} } from "${importPath}";`;
+      return glow ? `${css}import { GlowSvg } from "${importPath}";
 ${icon}` : `${css}${icon}`;
     }
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "page";` : `${css}import { ${iconName} } from "page";`;
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "${importPath}";` : `${css}import { ${iconName} } from "${importPath}";`;
   }, [iconName, glow, animated, importPath]);
   const componentCode = useMemo5(() => {
     let icon;
@@ -272212,7 +272251,8 @@ loop     boolean  false  Repeats the animation forever (wins over once)
 once     boolean  true   Plays the animation once when it mounts
 size     number | string  Pixels or any CSS length ("100%", "6vw")
 color    string           Icon color (white by default)`;
-  const installCode = animated ? "npm install vanilla-ui-gsap motion" : "npm install vanilla-ui-gsap";
+  const installCode = animated ? "npm install @resourcess/resources" : "npm install @resourcess/resources";
+  const update = "npm update @resourcess/resources";
   const tailwindCode = useMemo5(
     () => animated ? `// Tailwind CSS
 <div className="w-full max-w-[64px] aspect-square mx-auto">
@@ -272480,6 +272520,13 @@ color    string           Icon color (white by default)`;
         /* @__PURE__ */ jsx3037("button", { onClick: () => copyCode(installCode), children: "Copy" })
       ] }),
       /* @__PURE__ */ jsx3037("pre", { children: /* @__PURE__ */ jsx3037("code", { children: installCode }) })
+    ] }),
+    /* @__PURE__ */ jsxs2287("div", { className: "ic-card", children: [
+      /* @__PURE__ */ jsxs2287("div", { className: "ic-header", children: [
+        /* @__PURE__ */ jsx3037("span", { children: "Update" }),
+        /* @__PURE__ */ jsx3037("button", { onClick: () => copyCode(update), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsx3037("pre", { children: /* @__PURE__ */ jsx3037("code", { children: update }) })
     ] }),
     /* @__PURE__ */ jsxs2287("div", { className: "ic-card", children: [
       /* @__PURE__ */ jsxs2287("div", { className: "ic-header", children: [
@@ -273867,8 +273914,9 @@ function ShaderDocumentation({
   filter: Filter,
   filterName = "FilterSwirl",
   preset: preset60,
-  importFrom = "@/components/shaders",
-  installCode = "npm install vanilla-ui-gsap"
+  importFrom = "@resourcess/resources",
+  installCode = "npm install @resourcess/resources",
+  updateCode = "npm update @resourcess/resources"
 }) {
   const defaults = useMemo8(() => {
     const d = {};
@@ -274153,6 +274201,13 @@ ${lines2}
         /* @__PURE__ */ jsx3058("button", { onClick: () => copyCode(installCode), children: "Copy" })
       ] }),
       /* @__PURE__ */ jsx3058("pre", { children: /* @__PURE__ */ jsx3058("code", { children: installCode }) })
+    ] }),
+    /* @__PURE__ */ jsxs2290("div", { className: "mp-card", children: [
+      /* @__PURE__ */ jsxs2290("div", { className: "mp-header", children: [
+        /* @__PURE__ */ jsx3058("span", { children: "Update" }),
+        /* @__PURE__ */ jsx3058("button", { onClick: () => copyCode(updateCode), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsx3058("pre", { children: /* @__PURE__ */ jsx3058("code", { children: updateCode }) })
     ] }),
     /* @__PURE__ */ jsxs2290("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2290("div", { className: "mp-header", children: [
@@ -275905,10 +275960,10 @@ function ClassicMapDocumentation({
     zoomable
   });
   const importsCode = useMemo17(() => {
-    const css = `import "page/dist/index.css";
+    const css = `import "@resourcess/resources/dist/index.css";
 
 `;
-    return glow ? `${css}import { GlowSvg, ${mapName} } from "page";` : `${css}import { ${mapName} } from "page";`;
+    return glow ? `${css}import { GlowSvg, ${mapName} } from "@resourcess/resources";` : `${css}import { ${mapName} } from "@resourcess/resources";`;
   }, [mapName, glow]);
   const componentCode = useMemo17(() => {
     var _a2, _b2, _c2;
@@ -276294,9 +276349,9 @@ ${inner}
     /* @__PURE__ */ jsxs2296("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2296("div", { className: "mp-header", children: [
         /* @__PURE__ */ jsx3069("span", { children: "Installation" }),
-        /* @__PURE__ */ jsx3069("button", { onClick: () => copyCode("npm install vanilla-ui-gsap"), children: "Copy" })
+        /* @__PURE__ */ jsx3069("button", { onClick: () => copyCode("npm install @resourcess/resources"), children: "Copy" })
       ] }),
-      /* @__PURE__ */ jsx3069("pre", { children: /* @__PURE__ */ jsx3069("code", { children: "npm install vanilla-ui-gsap" }) })
+      /* @__PURE__ */ jsx3069("pre", { children: /* @__PURE__ */ jsx3069("code", { children: "npm install @resourcess/resources" }) })
     ] }),
     /* @__PURE__ */ jsxs2296("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2296("div", { className: "mp-header", children: [
@@ -277853,7 +277908,8 @@ function LoaderDocumentation({
   loaderName = "LoaderSlosh",
   preset: preset60,
   importFrom = "@/components/loaders",
-  installCode = "npm install @resourcess/resources"
+  installCode = "npm install @resourcess/resources",
+  update = " npm update @resourcess/resources"
 }) {
   const defaults = useMemo19(() => {
     const d = {};
@@ -278330,6 +278386,16 @@ useEffect(() => {
         /* @__PURE__ */ jsx3097("button", { onClick: () => copyCode(installCode), children: "Copy" })
       ] }),
       /* @__PURE__ */ jsx3097("pre", { children: /* @__PURE__ */ jsx3097("code", { children: installCode }) })
+    ] }),
+    /* @__PURE__ */ jsxs2299("div", { className: "mp-card", children: [
+      /* @__PURE__ */ jsxs2299("div", { className: "mp-header", children: [
+        /* @__PURE__ */ jsx3097("span", { children: "Update " }),
+        /* @__PURE__ */ jsx3097("button", { onClick: () => copyCode(update), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsxs2299("pre", { children: [
+        /* @__PURE__ */ jsx3097("code", { children: installCode }),
+        /* @__PURE__ */ jsx3097("code", { children: update })
+      ] })
     ] }),
     /* @__PURE__ */ jsxs2299("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2299("div", { className: "mp-header", children: [
@@ -279769,8 +279835,9 @@ function BackgroundDocumentation({
   background: Background2,
   backgroundName = "BackgroundTopo",
   preset: preset60,
-  importFrom = "@/components/backgrounds",
-  installCode = "npm install vanilla-ui-gsap"
+  importFrom = "@resourcess/resources",
+  installCode = "npm install @resourcess/resources",
+  update = "npm update @resourcess/resources"
 }) {
   const defaults = useMemo21(() => {
     const d = {};
@@ -279836,9 +279903,9 @@ function BackgroundDocumentation({
     demoTitle && /* @__PURE__ */ jsx3111("h2", { children: demoTitle }),
     demoText && /* @__PURE__ */ jsx3111("p", { children: demoText })
   ] });
-  const importsCode = `import "page/dist/index.css";
+  const importsCode = `import { ${backgroundName} } from "${importFrom}";
 
-import { ${backgroundName} } from "${importFrom}";`;
+import "${importFrom}/dist/index.css";`;
   const componentCode = useMemo21(() => {
     const props = [];
     if (!interactive) props.push("interactive={false}");
@@ -280216,6 +280283,13 @@ ${inner}
         /* @__PURE__ */ jsx3111("button", { onClick: () => copyCode(installCode), children: "Copy" })
       ] }),
       /* @__PURE__ */ jsx3111("pre", { children: /* @__PURE__ */ jsx3111("code", { children: installCode }) })
+    ] }),
+    /* @__PURE__ */ jsxs2302("div", { className: "mp-card", children: [
+      /* @__PURE__ */ jsxs2302("div", { className: "mp-header", children: [
+        /* @__PURE__ */ jsx3111("span", { children: "Update" }),
+        /* @__PURE__ */ jsx3111("button", { onClick: () => copyCode(update), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsx3111("pre", { children: /* @__PURE__ */ jsx3111("code", { children: update }) })
     ] }),
     /* @__PURE__ */ jsxs2302("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2302("div", { className: "mp-header", children: [
@@ -284168,7 +284242,7 @@ function CodeBlock({ code, label = "Code" }) {
 }
 function UiDocumentation({
   entry: entry2,
-  importFrom = "@/components/ui"
+  importFrom = "@resourcess/resources"
 }) {
   const [open, setOpen] = useState33({});
   const codes = useMemo29(
@@ -284182,11 +284256,11 @@ function UiDocumentation({
     const names = uiNamesIn(codes.join("\n"));
     const list = names.length ? names : [`Ui${entry2.name}`];
     const one = `import { ${list.join(", ")} } from "${importFrom}";
-import "page/dist/index.css";`;
+import "@resourcess/resources/dist/index.css";`;
     return one.length <= 84 ? one : `import {
 ${list.map((n) => `  ${n},`).join("\n")}
 } from "${importFrom}";
-import "page/dist/index.css";`;
+import "@resourcess/resources/dist/index.css";`;
   }, [codes, entry2.name, importFrom]);
   return /* @__PURE__ */ jsxs2315("article", { className: "uidoc", children: [
     /* @__PURE__ */ jsxs2315("section", { className: "uidoc-block", children: [
@@ -290526,48 +290600,42 @@ var templateCatalog = [
     files: pick("monochrome")
   }
 ];
-var installCommand = (t) => `npm install ${t.deps.join(" ")}`;
-var pageExample = (t) => `import ${t.componentName} from "./${t.componentName}";
+var PACKAGE_NAME = "@resourcess/resources";
+var installCommand = (_t) => `npm install ${PACKAGE_NAME}`;
+var updateCommand = () => `npm update ${PACKAGE_NAME}`;
+var pageExample = (t) => `import "${PACKAGE_NAME}/dist/index.css";
+import { ${t.componentName} } from "${PACKAGE_NAME}";
 
 export default function Page() {
   return <${t.componentName} />;
 }
 `;
-var readmeText = (t) => {
-  const tsx = `${t.componentName}.tsx`;
-  const css = `${t.id}.css`;
-  return `# ${t.name}
+var readmeText = (t) => `# ${t.name}
 
 ${t.description}
 
-Template built with React + CSS (no .html files).
-
 ## Installation
 
-1. Install the dependencies:
+1. Install the package:
 
-   ${installCommand(t)}
+   ${installCommand()}
 
-2. Copy this folder into your project, for example: components/templates/${t.id}/
+   To update to the latest version:
 
-3. Use it on a page (see page.tsx):
+   ${updateCommand()}
 
-   import ${t.componentName} from "@/components/templates/${t.id}/${t.componentName}";
+2. Import the styles and the component (see page.tsx):
 
-## Files
-
-- ${tsx} \u2192 The component: JSX markup + GSAP animations
-- ${css} \u2192 Styles. All selectors start with .tpl-${t.id}, so they won't affect the rest of your website
-- page.tsx \u2192 Example page for Next.js (App Router)
+   import "${PACKAGE_NAME}/dist/index.css";
+   import { ${t.componentName} } from "${PACKAGE_NAME}";
 
 ## Notes
 
 - This is a client component ("use client").
 - If you place it inside another scrollable container, pass scrollRoot={element}.
-- Fonts are loaded from Google Fonts (at the beginning of the .css file).${t.note ? `
+- Fonts are loaded from Google Fonts.${t.note ? `
 - ${t.note}` : ""}
 `;
-};
 function zipEntriesFor(t) {
   return [
     ...Object.entries(t.files).map(([name, content]) => ({
@@ -290579,16 +290647,19 @@ function zipEntriesFor(t) {
   ];
 }
 function zipEntriesForAll() {
-  const deps = Array.from(new Set(templateCatalog.flatMap((t) => t.deps)));
   const guide = `# Web Templates (React + CSS)
 
 ${templateCatalog.map((t) => `- ${t.id}/  \u2192  ${t.name}`).join("\n")}
 
-Install all dependencies once:
+Install the package once:
 
-   npm install ${deps.join(" ")}
+   ${installCommand()}
 
-Each folder includes its component (.tsx), styles (.css), an example page (page.tsx), and its README.md.
+Update it when there is a new version:
+
+   ${updateCommand()}
+
+Each folder includes an example page (page.tsx) and its README.md.
 `;
   return [
     { name: "README.md", content: guide },

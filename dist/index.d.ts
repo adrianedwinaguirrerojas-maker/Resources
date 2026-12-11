@@ -25832,8 +25832,9 @@ interface ShaderDocumentationProps {
     importFrom?: string;
     /** Text for the "Installation" card. */
     installCode?: string;
+    updateCode?: string;
 }
-declare function ShaderDocumentation({ filter: Filter, filterName, preset, importFrom, installCode, }: ShaderDocumentationProps): react.JSX.Element;
+declare function ShaderDocumentation({ filter: Filter, filterName, preset, importFrom, installCode, updateCode, }: ShaderDocumentationProps): react.JSX.Element;
 
 declare function MapGloboAmerica(props: MapProps): react.JSX.Element;
 
@@ -25964,8 +25965,9 @@ interface LoaderDocumentationProps {
     preset: LoaderPreset; /** Import path displayed in the example code. */
     importFrom?: string; /** Text displayed in the "Installation" card. */
     installCode?: string;
+    update?: string;
 }
-declare function LoaderDocumentation({ loader: Loader, loaderName, preset, importFrom, installCode, }: LoaderDocumentationProps): react.JSX.Element;
+declare function LoaderDocumentation({ loader: Loader, loaderName, preset, importFrom, installCode, update, }: LoaderDocumentationProps): react.JSX.Element;
 
 type LoaderCategory = "fluid" | "energy" | "pattern";
 interface LoaderEntry {
@@ -26125,8 +26127,9 @@ interface BackgroundDocumentationProps {
     importFrom?: string;
     /** Text displayed in the "Installation" card. */
     installCode?: string;
+    update?: string;
 }
-declare function BackgroundDocumentation({ background: Background, backgroundName, preset, importFrom, installCode, }: BackgroundDocumentationProps): react.JSX.Element;
+declare function BackgroundDocumentation({ background: Background, backgroundName, preset, importFrom, installCode, update, }: BackgroundDocumentationProps): react.JSX.Element;
 
 type UiPalette = "ocean" | "sunset" | "forest" | "lavender" | "sand";
 type UiMode = "light" | "dark";
@@ -27434,7 +27437,7 @@ interface TemplateEntry {
     note?: string;
 }
 declare const templateCatalog: TemplateEntry[];
-declare const installCommand: (t: TemplateEntry) => string;
+declare const installCommand: (_t?: TemplateEntry) => string;
 declare const pageExample: (t: TemplateEntry) => string;
 /** Files included in a template's .zip (inside a folder named after its ID). */
 declare function zipEntriesFor(t: TemplateEntry): ZipEntry[];

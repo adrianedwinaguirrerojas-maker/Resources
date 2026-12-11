@@ -32,6 +32,8 @@ interface ShaderDocumentationProps {
 
   /** Text for the "Installation" card. */
   installCode?: string;
+
+  updateCode?: string;
 }
 
 const DEFAULT_WIDTH = 480;
@@ -60,8 +62,9 @@ export default function ShaderDocumentation({
   filter: Filter,
   filterName = "FilterSwirl",
   preset,
-  importFrom = "@/components/shaders",
-  installCode = "npm install vanilla-ui-gsap",
+  importFrom = "@resourcess/resources",
+  installCode = "npm install @resourcess/resources",
+  updateCode = "npm update @resourcess/resources",
 }: ShaderDocumentationProps) {
   const defaults = useMemo(() => {
     const d: Record<string, UniformValue> = {};
@@ -402,6 +405,19 @@ export default function ShaderDocumentation({
           <code>{installCode}</code>
         </pre>
       </div>
+
+      <div className="mp-card">
+        <div className="mp-header">
+          <span>Update</span>
+
+          <button onClick={() => copyCode(updateCode)}>Copy</button>
+        </div>
+
+        <pre>
+          <code>{updateCode}</code>
+        </pre>
+      </div>
+
 
       {/* USAGE - IMPORTS */}
       <div className="mp-card">

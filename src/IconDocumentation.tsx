@@ -41,7 +41,7 @@ export default function IconDocumentation({
   icon: Icon,
   iconName = "Icon",
   animated = false,
-  importPath = "animated/lucide",
+  importPath = "@resourcess/resources",
   seconds = 0.8,
 }: IconDocumentationProps) {
   const [size, setSize] = useState<number>(DEFAULT_SIZE);
@@ -159,19 +159,19 @@ export default function IconDocumentation({
 
   // Generate import statements.
   const importsCode = useMemo(() => {
-    const css = `import "page/dist/index.css";\n\n`;
+    const css = `import "@resourcess/resources/dist/index.css";\n\n`;
 
     if (animated) {
-      const icon = `import { ${iconName} } from "page/${importPath}";`;
+      const icon = `import { ${iconName} } from "${importPath}";`;
 
       return glow
-        ? `${css}import { GlowSvg } from "page";\n${icon}`
+        ? `${css}import { GlowSvg } from "${importPath}";\n${icon}`
         : `${css}${icon}`;
     }
 
     return glow
-      ? `${css}import { GlowSvg, ${iconName} } from "page";`
-      : `${css}import { ${iconName} } from "page";`;
+      ? `${css}import { GlowSvg, ${iconName} } from "${importPath}";`
+      : `${css}import { ${iconName} } from "${importPath}";`;
   }, [iconName, glow, animated, importPath]);
 
   // Generate component usage code.
@@ -233,8 +233,10 @@ size     number | string  Pixels or any CSS length ("100%", "6vw")
 color    string           Icon color (white by default)`;
 
   const installCode = animated
-    ? "npm install vanilla-ui-gsap motion"
-    : "npm install vanilla-ui-gsap";
+    ? "npm install @resourcess/resources"
+    : "npm install @resourcess/resources";
+
+  const update = "npm update @resourcess/resources";
 
   // Tailwind CSS responsive example.
   const tailwindCode = useMemo(
@@ -535,6 +537,17 @@ color    string           Icon color (white by default)`;
 
         <pre>
           <code>{installCode}</code>
+        </pre>
+      </div>
+
+       <div className="ic-card">
+        <div className="ic-header">
+          <span>Update</span>
+          <button onClick={() => copyCode(update)}>Copy</button>
+        </div>
+
+        <pre>
+          <code>{update}</code>
         </pre>
       </div>
 

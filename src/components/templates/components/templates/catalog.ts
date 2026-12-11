@@ -102,56 +102,52 @@ export const templateCatalog: TemplateEntry[] = [
     files: pick("monochrome"),
   },
 ];
+
 /* ------------------------------------------------------------------ */
 /* Generated text (installation, page example, README, zip)            */
 /* ------------------------------------------------------------------ */
 
-export const installCommand = (t: TemplateEntry) =>
-  `npm install ${t.deps.join(" ")}`;
+export const PACKAGE_NAME = "@resourcess/resources";
+
+export const installCommand = (_t?: TemplateEntry) =>
+  `npm install ${PACKAGE_NAME}`;
+
+export const updateCommand = () => `npm update ${PACKAGE_NAME}`;
 
 export const pageExample = (t: TemplateEntry) =>
-  `import ${t.componentName} from "./${t.componentName}";
+  `import "${PACKAGE_NAME}/dist/index.css";
+import { ${t.componentName} } from "${PACKAGE_NAME}";
 
 export default function Page() {
   return <${t.componentName} />;
 }
 `;
 
-export const readmeText = (t: TemplateEntry) => {
-  const tsx = `${t.componentName}.tsx`;
-  const css = `${t.id}.css`;
-
-  return `# ${t.name}
+export const readmeText = (t: TemplateEntry) => `# ${t.name}
 
 ${t.description}
 
-Template built with React + CSS (no .html files).
-
 ## Installation
 
-1. Install the dependencies:
+1. Install the package:
 
-   ${installCommand(t)}
+   ${installCommand()}
 
-2. Copy this folder into your project, for example: components/templates/${t.id}/
+   To update to the latest version:
 
-3. Use it on a page (see page.tsx):
+   ${updateCommand()}
 
-   import ${t.componentName} from "@/components/templates/${t.id}/${t.componentName}";
+2. Import the styles and the component (see page.tsx):
 
-## Files
-
-- ${tsx} → The component: JSX markup + GSAP animations
-- ${css} → Styles. All selectors start with .tpl-${t.id}, so they won't affect the rest of your website
-- page.tsx → Example page for Next.js (App Router)
+   import "${PACKAGE_NAME}/dist/index.css";
+   import { ${t.componentName} } from "${PACKAGE_NAME}";
 
 ## Notes
 
 - This is a client component ("use client").
 - If you place it inside another scrollable container, pass scrollRoot={element}.
-- Fonts are loaded from Google Fonts (at the beginning of the .css file).${t.note ? `\n- ${t.note}` : ""}
+- Fonts are loaded from Google Fonts.${t.note ? `\n- ${t.note}` : ""}
 `;
-};
 
 /** Files included in a template's .zip (inside a folder named after its ID). */
 export function zipEntriesFor(t: TemplateEntry): ZipEntry[] {
@@ -167,17 +163,19 @@ export function zipEntriesFor(t: TemplateEntry): ZipEntry[] {
 
 /** All templates bundled together, with a general guide. */
 export function zipEntriesForAll(): ZipEntry[] {
-  const deps = Array.from(new Set(templateCatalog.flatMap((t) => t.deps)));
-
   const guide = `# Web Templates (React + CSS)
 
 ${templateCatalog.map((t) => `- ${t.id}/  →  ${t.name}`).join("\n")}
 
-Install all dependencies once:
+Install the package once:
 
-   npm install ${deps.join(" ")}
+   ${installCommand()}
 
-Each folder includes its component (.tsx), styles (.css), an example page (page.tsx), and its README.md.
+Update it when there is a new version:
+
+   ${updateCommand()}
+
+Each folder includes an example page (page.tsx) and its README.md.
 `;
 
   return [

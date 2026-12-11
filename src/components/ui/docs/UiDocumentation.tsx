@@ -50,7 +50,7 @@ function CodeBlock({ code, label = "Code" }: { code: string; label?: string }) {
 /** Component documentation: import, live examples with their code, and props table. */
 export default function UiDocumentation({
   entry,
-  importFrom = "@/components/ui",
+  importFrom = "@resourcess/resources",
 }: Props) {
   const [open, setOpen] = useState<Record<number, boolean>>({});
 
@@ -64,14 +64,14 @@ export default function UiDocumentation({
     const list = names.length ? names : [`Ui${entry.name}`];
 
     const one = `import { ${list.join(", ")} } from "${importFrom}";
-import "page/dist/index.css";`;
+import "@resourcess/resources/dist/index.css";`;
 
     return one.length <= 84
       ? one
       : `import {
 ${list.map((n) => `  ${n},`).join("\n")}
 } from "${importFrom}";
-import "page/dist/index.css";`;
+import "@resourcess/resources/dist/index.css";`;
   }, [codes, entry.name, importFrom]);
 
   return (

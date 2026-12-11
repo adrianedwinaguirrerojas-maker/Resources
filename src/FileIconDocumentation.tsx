@@ -22,7 +22,8 @@ interface FileIconDocumentationProps {
 }
 
 const DEFAULT_SIZE = 128;
-const INSTALL_COMMAND = "npm install vanilla-ui-gsap";
+const INSTALL_COMMAND = "npm install @resourcess/resources";
+const UPDATE_COMMAND = "npm update @resourcess/resources";
 
 export default function FileIconDocumentation({
   icon: Icon,
@@ -74,11 +75,11 @@ export default function FileIconDocumentation({
   }, []);
 
   const importsCode = useMemo(() => {
-    const css = `import "page/dist/index.css";\n\n`;
+    const css = `import "@resourcess/resources/dist/index.css";\n\n`;
 
     return glow
-      ? `${css}import { GlowSvg, ${iconName} } from "page";`
-      : `${css}import { ${iconName} } from "page";`;
+      ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";`
+      : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow]);
 
   const componentCode = useMemo(() => {
@@ -299,6 +300,18 @@ export default function FileIconDocumentation({
         </div>
         <pre>
           <code>{INSTALL_COMMAND}</code>
+        </pre>
+      </div>
+
+      <div className="fi-card">
+        <div className="fi-header">
+          <span>Update</span>
+          <button type="button" onClick={() => copyCode(UPDATE_COMMAND)}>
+            Copy command
+          </button>
+        </div>
+        <pre>
+          <code>{UPDATE_COMMAND}</code>
         </pre>
       </div>
 

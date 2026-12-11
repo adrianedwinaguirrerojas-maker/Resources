@@ -138,11 +138,11 @@ function ClassicMapDocumentation({
 
   /** Código de importación. */
   const importsCode = useMemo(() => {
-    const css = `import "page/dist/index.css";\n\n`;
+    const css = `import "@resourcess/resources/dist/index.css";\n\n`;
 
     return glow
-      ? `${css}import { GlowSvg, ${mapName} } from "page";`
-      : `${css}import { ${mapName} } from "page";`;
+      ? `${css}import { GlowSvg, ${mapName} } from "@resourcess/resources";`
+      : `${css}import { ${mapName} } from "@resourcess/resources";`;
   }, [mapName, glow]);
 
   /** Código del componente: solo se escriben las props que el usuario cambió. */
@@ -548,13 +548,13 @@ function ClassicMapDocumentation({
         <div className="mp-header">
           <span>Installation</span>
 
-          <button onClick={() => copyCode("npm install vanilla-ui-gsap")}>
+          <button onClick={() => copyCode("npm install @resourcess/resources")}>
             Copy
           </button>
         </div>
 
         <pre>
-          <code>npm install vanilla-ui-gsap</code>
+          <code>npm install @resourcess/resources</code>
         </pre>
       </div>
 

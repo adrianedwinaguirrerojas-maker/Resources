@@ -28,6 +28,8 @@ interface LoaderDocumentationProps {
   importFrom?: string; /** Text displayed in the "Installation" card. */
 
   installCode?: string;
+
+  update?: string;
 }
 
 const DEFAULT_WIDTH = 480;
@@ -68,6 +70,7 @@ export default function LoaderDocumentation({
   importFrom = "@/components/loaders",
 
   installCode = "npm install @resourcess/resources",
+  update = " npm update @resourcess/resources",
 }: LoaderDocumentationProps) {
   const defaults = useMemo(() => {
     const d: Record<string, UniformValue> = {};
@@ -632,6 +635,18 @@ useEffect(() => {
 
         <pre>
           <code>{installCode}</code>
+        </pre>
+      </div>
+
+      <div className="mp-card">
+        <div className="mp-header">
+          <span>Update </span>
+          <button onClick={() => copyCode(update)}>Copy</button>
+        </div>
+
+        <pre>
+          <code>{installCode}</code>
+          <code>{update}</code>
         </pre>
       </div>
 
