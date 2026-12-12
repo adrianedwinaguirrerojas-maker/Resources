@@ -25601,10 +25601,11 @@ interface IconDocumentationProps {
     icon: ComponentType<SVGProps<SVGSVGElement>> | AnimatedIconComponent;
     iconName?: string;
     animated?: boolean;
+    /** Ignorada: el import siempre usa @resourcess/resources. */
     importPath?: string;
     seconds?: number;
 }
-declare function IconDocumentation({ icon: Icon, iconName, animated, importPath, seconds, }: IconDocumentationProps): react.JSX.Element;
+declare function IconDocumentation({ icon: Icon, iconName, animated, seconds, }: IconDocumentationProps): react.JSX.Element;
 
 declare function IconsSection(): react.JSX.Element;
 

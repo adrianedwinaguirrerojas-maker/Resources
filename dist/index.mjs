@@ -256468,8 +256468,8 @@ init_playback();
 
 // src/icons/animated/registry.ts
 var animatedSets = [
-  { id: "lucide", label: "Lucide", module: "animated/lucide" },
-  { id: "huge", label: "Hugeicons", module: "animated/huge" }
+  { id: "lucide", label: "Lucide", module: "@resourcess/resources" },
+  { id: "huge", label: "Hugeicons", module: "@resourcess/resources" }
 ];
 var animatedCategories = [
   { id: "a-arrows", label: "Arrows", color: "#3B82F6" },
@@ -272098,6 +272098,7 @@ import {
 } from "react";
 import gsap7 from "gsap";
 import { Fragment as Fragment4, jsx as jsx3037, jsxs as jsxs2287 } from "react/jsx-runtime";
+var PACKAGE_NAME = "@resourcess/resources";
 var DEFAULT_SPEED = 1;
 var DEFAULT_SIZE4 = 96;
 var DEFAULT_COLOR = "#ffffff";
@@ -272105,7 +272106,6 @@ function IconDocumentation({
   icon: Icon,
   iconName = "Icon",
   animated = false,
-  importPath = "@resourcess/resources",
   seconds = 0.8
 }) {
   var _a;
@@ -272194,16 +272194,16 @@ function IconDocumentation({
   const AnimatedIcon = Icon;
   const mode = !animate ? "Off" : loop ? "Loop" : once ? "Once" : "Hover";
   const importsCode = useMemo5(() => {
-    const css = `import "@resourcess/resources/dist/index.css";
+    const css = `import "${PACKAGE_NAME}/dist/index.css";
 
 `;
     if (animated) {
-      const icon = `import { ${iconName} } from "${importPath}";`;
-      return glow ? `${css}import { GlowSvg } from "${importPath}";
+      const icon = `import { ${iconName} } from "${PACKAGE_NAME}";`;
+      return glow ? `${css}import { GlowSvg } from "${PACKAGE_NAME}";
 ${icon}` : `${css}${icon}`;
     }
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";` : `${css}import { ${iconName} } from "@resourcess/resources";`;
-  }, [iconName, glow, animated, importPath]);
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "${PACKAGE_NAME}";` : `${css}import { ${iconName} } from "${PACKAGE_NAME}";`;
+  }, [iconName, glow, animated]);
   const componentCode = useMemo5(() => {
     let icon;
     if (animated) {
@@ -272251,8 +272251,8 @@ loop     boolean  false  Repeats the animation forever (wins over once)
 once     boolean  true   Plays the animation once when it mounts
 size     number | string  Pixels or any CSS length ("100%", "6vw")
 color    string           Icon color (white by default)`;
-  const installCode = animated ? "npm install @resourcess/resources" : "npm install @resourcess/resources";
-  const update = "npm update @resourcess/resources";
+  const installCode = `npm install ${PACKAGE_NAME}`;
+  const update = `npm update ${PACKAGE_NAME}`;
   const tailwindCode = useMemo5(
     () => animated ? `// Tailwind CSS
 <div className="w-full max-w-[64px] aspect-square mx-auto">
@@ -290604,11 +290604,11 @@ var templateCatalog = [
     files: pick("monochrome")
   }
 ];
-var PACKAGE_NAME = "@resourcess/resources";
-var installCommand = (_t) => `npm install ${PACKAGE_NAME}`;
-var updateCommand = () => `npm update ${PACKAGE_NAME}`;
-var pageExample = (t) => `import "${PACKAGE_NAME}/dist/index.css";
-import { ${t.componentName} } from "${PACKAGE_NAME}";
+var PACKAGE_NAME2 = "@resourcess/resources";
+var installCommand = (_t) => `npm install ${PACKAGE_NAME2}`;
+var updateCommand = () => `npm update ${PACKAGE_NAME2}`;
+var pageExample = (t) => `import "${PACKAGE_NAME2}/dist/index.css";
+import { ${t.componentName} } from "${PACKAGE_NAME2}";
 
 export default function Page() {
   return <${t.componentName} />;
@@ -290630,8 +290630,8 @@ ${t.description}
 
 2. Import the styles and the component (see page.tsx):
 
-   import "${PACKAGE_NAME}/dist/index.css";
-   import { ${t.componentName} } from "${PACKAGE_NAME}";
+   import "${PACKAGE_NAME2}/dist/index.css";
+   import { ${t.componentName} } from "${PACKAGE_NAME2}";
 
 ## Notes
 

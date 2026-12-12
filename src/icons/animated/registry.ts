@@ -42,8 +42,8 @@ export const animatedSets: {
   label: string;
   module: string;
 }[] = [
-  { id: "lucide", label: "Lucide", module: "animated/lucide" },
-  { id: "huge", label: "Hugeicons", module: "animated/huge" },
+  { id: "lucide", label: "Lucide", module: "@resourcess/resources" },
+  { id: "huge", label: "Hugeicons", module: "@resourcess/resources" },
 ];
 
 export const animatedCategories: {
