@@ -168,13 +168,13 @@ useEffect(() => {
   const importsCode = useMemo(() => {
     const glowImport = glow ? "  GlowSvg,\n" : "";
 
-    return `import "page/dist/index.css";
+    return `import "@resourcess/resources/dist/index.css";
 
 import {
   AnimatedSvg,
   SvgWrapper,
 ${glowImport}  ${componentName},
-} from "page";`;
+} from "@resourcess/resources";`;
   }, [componentName, glow]);
 
   /**
@@ -679,13 +679,31 @@ ${inner}
             </div>
             <button
               type="button"
-              onClick={() => copyCode("npm install vanilla-ui-gsap")}
+              onClick={() => copyCode("npm install @resourcess/resources")}
             >
               Copy
             </button>
           </div>
           <pre>
-            <code>npm install vanilla-ui-gsap</code>
+            <code>npm install @resourcess/resources</code>
+          </pre>
+        </div>
+
+        <div className="doc-card">
+          <div className="doc-header">
+            <div className="doc-heading">
+              <span>Update</span>
+              <p>Update the package</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => copyCode("npm update @resourcess/resources")}
+            >
+              Copy
+            </button>
+          </div>
+          <pre>
+            <code>npm update @resourcess/resources</code>
           </pre>
         </div>
 

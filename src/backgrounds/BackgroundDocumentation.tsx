@@ -27,6 +27,7 @@ interface BackgroundDocumentationProps {
 
   /** Text displayed in the "Installation" card. */
   installCode?: string;
+  update?: string;
 }
 
 const DEFAULT_HEIGHT = 420;
@@ -59,8 +60,9 @@ export default function BackgroundDocumentation({
   background: Background,
   backgroundName = "BackgroundTopo",
   preset,
-  importFrom = "@/components/backgrounds",
-  installCode = "npm install vanilla-ui-gsap",
+  importFrom = "@resourcess/resources",
+  installCode = "npm install @resourcess/resources",
+  update = "npm update @resourcess/resources",
 }: BackgroundDocumentationProps) {
   const defaults = useMemo(() => {
     const d: Record<string, UniformValue> = {};
@@ -148,9 +150,9 @@ export default function BackgroundDocumentation({
   );
 
   /** Import code. */
-  const importsCode = `import "page/dist/index.css";
+  const importsCode = `import { ${backgroundName} } from "${importFrom}";
 
-import { ${backgroundName} } from "${importFrom}";`;
+import "${importFrom}/dist/index.css";`;
 
   /** Component code: only the props changed by the user are included. */
   const componentCode = useMemo(() => {
@@ -580,6 +582,16 @@ import { ${backgroundName} } from "${importFrom}";`;
         </div>
         <pre>
           <code>{installCode}</code>
+        </pre>
+      </div>
+
+      <div className="mp-card">
+        <div className="mp-header">
+          <span>Update</span>
+          <button onClick={() => copyCode(update)}>Copy</button>
+        </div>
+        <pre>
+          <code>{update}</code>
         </pre>
       </div>
 

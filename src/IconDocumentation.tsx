@@ -20,10 +20,12 @@ interface IconDocumentationProps {
   icon: ComponentType<SVGProps<SVGSVGElement>> | AnimatedIconComponent;
   iconName?: string;
   animated?: boolean;
+  /** Ignorada: el import siempre usa @resourcess/resources. */
   importPath?: string;
   seconds?: number;
 }
 
+const PACKAGE_NAME = "@resourcess/resources";
 const DEFAULT_SPEED = 1;
 const DEFAULT_SIZE = 96;
 const DEFAULT_COLOR = "#ffffff";
@@ -41,7 +43,6 @@ export default function IconDocumentation({
   icon: Icon,
   iconName = "Icon",
   animated = false,
-  importPath = "animated/lucide",
   seconds = 0.8,
 }: IconDocumentationProps) {
   const [size, setSize] = useState<number>(DEFAULT_SIZE);
@@ -159,20 +160,20 @@ export default function IconDocumentation({
 
   // Generate import statements.
   const importsCode = useMemo(() => {
-    const css = `import "page/dist/index.css";\n\n`;
+    const css = `import "${PACKAGE_NAME}/dist/index.css";\n\n`;
 
     if (animated) {
-      const icon = `import { ${iconName} } from "page/${importPath}";`;
+      const icon = `import { ${iconName} } from "${PACKAGE_NAME}";`;
 
       return glow
-        ? `${css}import { GlowSvg } from "page";\n${icon}`
+        ? `${css}import { GlowSvg } from "${PACKAGE_NAME}";\n${icon}`
         : `${css}${icon}`;
     }
 
     return glow
-      ? `${css}import { GlowSvg, ${iconName} } from "page";`
-      : `${css}import { ${iconName} } from "page";`;
-  }, [iconName, glow, animated, importPath]);
+      ? `${css}import { GlowSvg, ${iconName} } from "${PACKAGE_NAME}";`
+      : `${css}import { ${iconName} } from "${PACKAGE_NAME}";`;
+  }, [iconName, glow, animated]);
 
   // Generate component usage code.
   const componentCode = useMemo(() => {
@@ -232,9 +233,9 @@ once     boolean  true   Plays the animation once when it mounts
 size     number | string  Pixels or any CSS length ("100%", "6vw")
 color    string           Icon color (white by default)`;
 
-  const installCode = animated
-    ? "npm install vanilla-ui-gsap motion"
-    : "npm install vanilla-ui-gsap";
+  const installCode = `npm install ${PACKAGE_NAME}`;
+
+  const update = `npm update ${PACKAGE_NAME}`;
 
   // Tailwind CSS responsive example.
   const tailwindCode = useMemo(
@@ -535,6 +536,17 @@ color    string           Icon color (white by default)`;
 
         <pre>
           <code>{installCode}</code>
+        </pre>
+      </div>
+
+      <div className="ic-card">
+        <div className="ic-header">
+          <span>Update</span>
+          <button onClick={() => copyCode(update)}>Copy</button>
+        </div>
+
+        <pre>
+          <code>{update}</code>
         </pre>
       </div>
 

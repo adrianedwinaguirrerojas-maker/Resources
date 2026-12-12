@@ -28,6 +28,8 @@ interface LoaderDocumentationProps {
   importFrom?: string; /** Text displayed in the "Installation" card. */
 
   installCode?: string;
+
+  update?: string;
 }
 
 const DEFAULT_WIDTH = 480;
@@ -67,7 +69,8 @@ export default function LoaderDocumentation({
 
   importFrom = "@/components/loaders",
 
-  installCode = "npm install vanilla-ui-gsap",
+  installCode = "npm install @resourcess/resources",
+  update = " npm update @resourcess/resources",
 }: LoaderDocumentationProps) {
   const defaults = useMemo(() => {
     const d: Record<string, UniformValue> = {};
@@ -172,9 +175,9 @@ export default function LoaderDocumentation({
     duration,
   }; /** Import code. */
 
-  const importsCode = `import { ${loaderName} } from "${importFrom}";
+  const importsCode = `import { ${loaderName} } from "@resourcess/resources";
 
-import "page/dist/index.css";`; /** Component code: only the props changed by the user are included. */
+import "@resourcess/resources/dist/index.css";`; /** Component code: only the props changed by the user are included. */
 
   const componentCode = useMemo(() => {
     const props: string[] = [`style={{ width: ${width} }}`];
@@ -632,6 +635,17 @@ useEffect(() => {
 
         <pre>
           <code>{installCode}</code>
+        </pre>
+      </div>
+
+      <div className="mp-card">
+        <div className="mp-header">
+          <span>Update </span>
+          <button onClick={() => copyCode(update)}>Copy</button>
+        </div>
+
+        <pre>
+          <code>{update}</code>
         </pre>
       </div>
 

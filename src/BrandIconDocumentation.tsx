@@ -75,11 +75,11 @@ export default function BrandIconDocumentation({
   }, []);
   /** Import code. */
   const importsCode = useMemo(() => {
-    const css = `import "page/dist/index.css";\n\n`;
+    const css = `import "@resourcess/resources/dist/index.css";\n\n`;
 
     return glow
-      ? `${css}import { GlowSvg, ${iconName} } from "page";`
-      : `${css}import { ${iconName} } from "page";`;
+      ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";`
+      : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow]);
 
   /** Component code based on the selected size. */
@@ -258,13 +258,28 @@ export default function BrandIconDocumentation({
         <div className="bi-header">
           <span>Installation</span>
 
-          <button onClick={() => copyCode("npm install vanilla-ui-gsap")}>
+          <button onClick={() => copyCode("npm install @resourcess/resources")}>
             Copy
           </button>
         </div>
 
         <pre>
-          <code>npm install vanilla-ui-gsap</code>
+          <code>npm install @resourcess/resources</code>
+        </pre>
+      </div>
+
+      {/* UPDATE */}
+      <div className="bi-card">
+        <div className="bi-header">
+          <span>Update</span>
+
+          <button onClick={() => copyCode("npm update @resourcess/resources")}>
+            Copy
+          </button>
+        </div>
+
+        <pre>
+          <code>npm update @resourcess/resources</code>
         </pre>
       </div>
 
