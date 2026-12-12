@@ -645,7 +645,6 @@ useEffect(() => {
         </div>
 
         <pre>
-          <code>{installCode}</code>
           <code>{update}</code>
         </pre>
       </div>

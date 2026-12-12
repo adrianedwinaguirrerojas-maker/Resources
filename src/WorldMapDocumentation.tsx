@@ -27,9 +27,9 @@ export default function WorldMapDocumentation({
   const [stroke, setStroke] = useState<string>(preset.stroke);
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
 
-  const importsCode = `import "page/dist/index.css";
+  const importsCode = `import "@resourcess/resources/dist/index.css";
 
-import { ${mapName} } from "page";`;
+import { ${mapName} } from "@resourcess/resources";`;
 
   const componentCode = useMemo(() => {
     const props: string[] = [];
@@ -142,15 +142,26 @@ import { ${mapName} } from "page";`;
       <div className="mp-card">
         <div className="mp-header">
           <span>Installation</span>
-          <button onClick={() => copyCode("npm install vanilla-ui-gsap")}>
+          <button onClick={() => copyCode("npm install @resourcess/resources")}>
             Copy
           </button>
         </div>
         <pre>
-          <code>npm install vanilla-ui-gsap</code>
+          <code>npm install @resourcess/resources</code>
         </pre>
       </div>
 
+      <div className="mp-card">
+        <div className="mp-header">
+          <span>Update</span>
+          <button onClick={() => copyCode("npm update @resourcess/resources")}>
+            Copy
+          </button>
+        </div>
+        <pre>
+          <code>npm update @resourcess/resources</code>
+        </pre>
+      </div>
       {/* USAGE */}
       <div className="mp-card">
         <div className="mp-header">

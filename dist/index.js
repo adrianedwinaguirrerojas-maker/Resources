@@ -259289,7 +259289,7 @@ function IconDocumentation({
       return glow ? `${css}import { GlowSvg } from "${importPath}";
 ${icon}` : `${css}${icon}`;
     }
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "${importPath}";` : `${css}import { ${iconName} } from "${importPath}";`;
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";` : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow, animated, importPath]);
   const componentCode = (0, import_react3012.useMemo)(() => {
     let icon;
@@ -262798,9 +262798,9 @@ function WorldMapDocumentation({
   const [fill, setFill] = (0, import_react3034.useState)(preset60.fill);
   const [stroke, setStroke] = (0, import_react3034.useState)(preset60.stroke);
   const [autoRotate, setAutoRotate] = (0, import_react3034.useState)(true);
-  const importsCode = `import "page/dist/index.css";
+  const importsCode = `import "@resourcess/resources/dist/index.css";
 
-import { ${mapName} } from "page";`;
+import { ${mapName} } from "@resourcess/resources";`;
   const componentCode = (0, import_react3034.useMemo)(() => {
     const props = [];
     if (fill !== preset60.fill) props.push(`fill="${fill}"`);
@@ -262898,9 +262898,16 @@ import { ${mapName} } from "page";`;
     /* @__PURE__ */ (0, import_jsx_runtime3068.jsxs)("div", { className: "mp-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3068.jsxs)("div", { className: "mp-header", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("span", { children: "Installation" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("button", { onClick: () => copyCode("npm install vanilla-ui-gsap"), children: "Copy" })
+        /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("button", { onClick: () => copyCode("npm install @resourcess/resources"), children: "Copy" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("pre", { children: /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("code", { children: "npm install vanilla-ui-gsap" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("pre", { children: /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("code", { children: "npm install @resourcess/resources" }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3068.jsxs)("div", { className: "mp-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3068.jsxs)("div", { className: "mp-header", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("span", { children: "Update" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("button", { onClick: () => copyCode("npm update @resourcess/resources"), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("pre", { children: /* @__PURE__ */ (0, import_jsx_runtime3068.jsx)("code", { children: "npm update @resourcess/resources" }) })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime3068.jsxs)("div", { className: "mp-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3068.jsxs)("div", { className: "mp-header", children: [
@@ -265456,10 +265463,7 @@ useEffect(() => {
         /* @__PURE__ */ (0, import_jsx_runtime3097.jsx)("span", { children: "Update " }),
         /* @__PURE__ */ (0, import_jsx_runtime3097.jsx)("button", { onClick: () => copyCode(update), children: "Copy" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3097.jsxs)("pre", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3097.jsx)("code", { children: installCode }),
-        /* @__PURE__ */ (0, import_jsx_runtime3097.jsx)("code", { children: update })
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime3097.jsx)("pre", { children: /* @__PURE__ */ (0, import_jsx_runtime3097.jsx)("code", { children: update }) })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime3097.jsxs)("div", { className: "mp-card", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3097.jsxs)("div", { className: "mp-header", children: [

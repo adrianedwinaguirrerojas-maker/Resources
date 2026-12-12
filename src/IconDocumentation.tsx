@@ -170,8 +170,8 @@ export default function IconDocumentation({
     }
 
     return glow
-      ? `${css}import { GlowSvg, ${iconName} } from "${importPath}";`
-      : `${css}import { ${iconName} } from "${importPath}";`;
+      ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";`
+      : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow, animated, importPath]);
 
   // Generate component usage code.

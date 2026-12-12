@@ -272202,7 +272202,7 @@ function IconDocumentation({
       return glow ? `${css}import { GlowSvg } from "${importPath}";
 ${icon}` : `${css}${icon}`;
     }
-    return glow ? `${css}import { GlowSvg, ${iconName} } from "${importPath}";` : `${css}import { ${iconName} } from "${importPath}";`;
+    return glow ? `${css}import { GlowSvg, ${iconName} } from "@resourcess/resources";` : `${css}import { ${iconName} } from "@resourcess/resources";`;
   }, [iconName, glow, animated, importPath]);
   const componentCode = useMemo5(() => {
     let icon;
@@ -275734,9 +275734,9 @@ function WorldMapDocumentation({
   const [fill, setFill] = useState15(preset60.fill);
   const [stroke, setStroke] = useState15(preset60.stroke);
   const [autoRotate, setAutoRotate] = useState15(true);
-  const importsCode = `import "page/dist/index.css";
+  const importsCode = `import "@resourcess/resources/dist/index.css";
 
-import { ${mapName} } from "page";`;
+import { ${mapName} } from "@resourcess/resources";`;
   const componentCode = useMemo16(() => {
     const props = [];
     if (fill !== preset60.fill) props.push(`fill="${fill}"`);
@@ -275834,9 +275834,16 @@ import { ${mapName} } from "page";`;
     /* @__PURE__ */ jsxs2295("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2295("div", { className: "mp-header", children: [
         /* @__PURE__ */ jsx3068("span", { children: "Installation" }),
-        /* @__PURE__ */ jsx3068("button", { onClick: () => copyCode("npm install vanilla-ui-gsap"), children: "Copy" })
+        /* @__PURE__ */ jsx3068("button", { onClick: () => copyCode("npm install @resourcess/resources"), children: "Copy" })
       ] }),
-      /* @__PURE__ */ jsx3068("pre", { children: /* @__PURE__ */ jsx3068("code", { children: "npm install vanilla-ui-gsap" }) })
+      /* @__PURE__ */ jsx3068("pre", { children: /* @__PURE__ */ jsx3068("code", { children: "npm install @resourcess/resources" }) })
+    ] }),
+    /* @__PURE__ */ jsxs2295("div", { className: "mp-card", children: [
+      /* @__PURE__ */ jsxs2295("div", { className: "mp-header", children: [
+        /* @__PURE__ */ jsx3068("span", { children: "Update" }),
+        /* @__PURE__ */ jsx3068("button", { onClick: () => copyCode("npm update @resourcess/resources"), children: "Copy" })
+      ] }),
+      /* @__PURE__ */ jsx3068("pre", { children: /* @__PURE__ */ jsx3068("code", { children: "npm update @resourcess/resources" }) })
     ] }),
     /* @__PURE__ */ jsxs2295("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2295("div", { className: "mp-header", children: [
@@ -278392,10 +278399,7 @@ useEffect(() => {
         /* @__PURE__ */ jsx3097("span", { children: "Update " }),
         /* @__PURE__ */ jsx3097("button", { onClick: () => copyCode(update), children: "Copy" })
       ] }),
-      /* @__PURE__ */ jsxs2299("pre", { children: [
-        /* @__PURE__ */ jsx3097("code", { children: installCode }),
-        /* @__PURE__ */ jsx3097("code", { children: update })
-      ] })
+      /* @__PURE__ */ jsx3097("pre", { children: /* @__PURE__ */ jsx3097("code", { children: update }) })
     ] }),
     /* @__PURE__ */ jsxs2299("div", { className: "mp-card", children: [
       /* @__PURE__ */ jsxs2299("div", { className: "mp-header", children: [
