@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 import gsap from "gsap";
 import "./flags.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 
 
 import {
@@ -551,7 +551,7 @@ import {
   FlagSouthGeorgiaAndTheSouthSandwichIslands1x1,
   FlagSouthGeorgiaAndTheSouthSandwichIslands4x3,
   SvgDocumentation,
-} from "page";
+} from "@resourcess/resources";
 
 type Continent =
   | "The Americas"

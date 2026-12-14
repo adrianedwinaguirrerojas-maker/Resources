@@ -184,23 +184,11 @@ export default function TemplateGallery({
           </div>
         </header>
 
-        <section className="tp-card">
-          <h2 className="tp-h2">1 · Install Dependencies</h2>
-          <div className="tp-install">
-            <code>{installCommand(t)}</code>
-            <ActionButton
-              variant="ghost"
-              label="Copy"
-              doneLabel="Copied"
-              onClick={() => copyText(installCommand(t))}
-            />
-          </div>
-          {t.note && <p className="tp-note">⚠ {t.note}</p>}
-        </section>
+        
 
         <section className="tp-card">
           <div className="tp-code__head">
-            <h2 className="tp-h2">2 · Copy the Code</h2>
+            <h2 className="tp-h2">1 · Copy the Code</h2>
             <span className="tp-meta">
               {names.length} files · {lines(allCodeText(t))} lines
             </span>
@@ -241,28 +229,7 @@ export default function TemplateGallery({
           </div>
         </section>
 
-        <section className="tp-card">
-          <h2 className="tp-h2">3 · Use It on a Page</h2>
-          <div className="tp-code tp-code--small">
-            <div className="tp-code__bar">
-              <span>app/{t.id}/page.tsx</span>
-              <ActionButton
-                variant="ghost"
-                icon="⧉"
-                label="Copy"
-                doneLabel="Copied!"
-                onClick={() => copyText(pageExample(t))}
-              />
-            </div>
-            <pre tabIndex={0}>
-              <code>{highlight(pageExample(t), "page.tsx")}</code>
-            </pre>
-          </div>
-          <p className="tp-note">
-            The .zip includes everything: the component, styles, example page,
-            and a README with setup instructions.
-          </p>
-        </section>
+       
 
         {live && (
           <TemplateViewer template={live} onClose={() => setLive(null)} />

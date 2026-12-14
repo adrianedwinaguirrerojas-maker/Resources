@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 import "./iconos.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 
 import {
   IconDocumentation,
@@ -16,7 +16,7 @@ import {
   type IconEntry,
   type IconHandle,
   type IconVariant,
-} from "page";
+} from "@resourcess/resources";
 
 const variants: { id: IconVariant; label: string }[] = [
   { id: "line", label: "Line" },

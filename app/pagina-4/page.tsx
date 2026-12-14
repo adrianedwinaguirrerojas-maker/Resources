@@ -12,7 +12,7 @@ import gsap from "gsap";
 
 import "./fileicons.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 
 import {
   FilePdf,
@@ -78,7 +78,7 @@ import {
   FileIso,
   FileEmpty,
   FileIconDocumentation,
-} from "page";
+} from "@resourcess/resources";
 
 type Category =
   | "Documentos"

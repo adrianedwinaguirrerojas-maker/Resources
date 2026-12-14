@@ -18,12 +18,13 @@ import {
   FaWpforms,
   FaSlidersH,
   FaBookOpen,
-  FaGithub ,
+  FaGithub,
 } from "react-icons/fa";
-
 
 import Logo from "./Logo";
 import "./sidebar.css";
+import { FaGift } from "react-icons/fa";
+import { FaTag } from "react-icons/fa";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -75,7 +76,7 @@ export default function Sidebar() {
       icono: FaCube,
     },
     {
-      nombre: "HTML, CSS and JavaScript Pages",
+      nombre: "Web Templates",
       ruta: "/pagina-7",
       icono: FaCode,
     },
@@ -85,10 +86,21 @@ export default function Sidebar() {
       icono: FaSlidersH,
     },
     {
+      nombre: "Gift",
+      ruta: "/pagina-15",
+      icono: FaGift,
+    },
+    {
+      nombre: "Version",
+      ruta: "/pagina-16",
+      icono: FaTag,
+    },
+    {
       nombre: "GitHub",
       ruta: "/pagina-1",
       icono: FaGithub,
     },
+    
   ];
 
   return (
@@ -109,9 +121,7 @@ export default function Sidebar() {
             <Link
               key={pagina.ruta}
               href={pagina.ruta}
-              className={
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
+              className={isActive ? "sidebar-link active" : "sidebar-link"}
             >
               <Icono className="sidebar-icon" />
 

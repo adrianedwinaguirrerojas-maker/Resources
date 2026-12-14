@@ -3,7 +3,7 @@
 import { useState, type ComponentType, type SVGProps } from "react";
 import "./socialicons.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 import {
   SocialFacebook,
   SocialInstagram,
@@ -78,7 +78,7 @@ import {
   SocialSteam,
   SocialPlayStation,
   SocialIconDocumentation,
-} from "page";
+} from "@resourcess/resources";
 
 type Category =
   | "Redes sociales"

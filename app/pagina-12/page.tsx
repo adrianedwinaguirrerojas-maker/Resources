@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import "./shaders.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 import {
   ShaderDocumentation,
   shaderCatalog,
   shaderCategories,
   type ShaderEntry,
-} from "page";
+} from "@resourcess/resources";
 
 export default function ShadersPage() {
   const [category, setCategory] = useState<string>(shaderCategories[0].id);

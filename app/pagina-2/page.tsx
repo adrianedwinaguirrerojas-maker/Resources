@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 import {
   UiBadge,
   UiButton,
@@ -21,7 +21,7 @@ import {
   type UiDocEntry,
   type UiMode,
   type UiPalette,
-} from "page";
+} from "@resourcess/resources";
 
 type Filter = "all" | UiDocCategory;
 
@@ -106,24 +106,7 @@ export default function UiComponentsPage() {
             ))}
           </div>
 
-          <UiSegmentedControl
-            size="sm"
-            aria-label="Mode"
-            value={mode}
-            onChange={(v) => setMode(v as UiMode)}
-            options={[
-              {
-                value: "light",
-                label: "Light",
-                icon: <UiIcon name="sun" size={15} />,
-              },
-              {
-                value: "dark",
-                label: "Dark",
-                icon: <UiIcon name="moon" size={15} />,
-              },
-            ]}
-          />
+        
         </div>
       </div>
 

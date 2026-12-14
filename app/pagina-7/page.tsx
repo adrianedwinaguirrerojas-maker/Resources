@@ -1,8 +1,8 @@
 "use client";
 
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
-import { TemplateGallery, UiTheme } from "page";
+import "@resourcess/resources/dist/index.css";
+import { TemplateGallery, UiTheme } from "@resourcess/resources";
 
 export default function TemplatesPage() {
   return (

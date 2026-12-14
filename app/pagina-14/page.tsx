@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import "./backgrounds.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 import {
   backgroundCatalog,
   backgroundCategories,
   BackgroundDocumentation,
   type BackgroundEntry,
-} from "page";
+} from "@resourcess/resources";
 
 /** "Todos" + las categorías del catálogo. */
 type Filter = "all" | (typeof backgroundCategories)[number]["id"];

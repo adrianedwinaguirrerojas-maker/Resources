@@ -24,7 +24,7 @@ const font = Montserrat({
 /* =====================================================
    CONTENT  (edit everything here)
 ===================================================== */
-const GITHUB_URL = "https://github.com/"; // <- your repository link
+const GITHUB_URL = "https://github.com/adrianedwinaguirrerojas-maker/Resources"; // <- your repository link
 const COMPONENTS_URL = "/pagina-13";
 
 type Theme = "navy" | "light";
@@ -41,7 +41,7 @@ const CATALOG = [
   { name: "World", desc: "Maps and geography" },
   { name: "Components", desc: "UI pieces ready to copy" },
   {
-    name: "HTML, CSS and JavaScript Pages",
+    name: "Web Templates",
     desc: "Complete pages to start from",
   },
   { name: "Image Filters", desc: "Shader-based visual effects" },

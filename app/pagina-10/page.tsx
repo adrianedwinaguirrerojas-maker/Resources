@@ -5,7 +5,7 @@ import "./brandicons.css";
 import Sidebar from "../components/Sidebar";
 import { useEffect, useRef} from "react";
 import gsap from "gsap";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 import {
   BrandGoogle,
   BrandApple,
@@ -489,7 +489,7 @@ import {
   BrandAnimate,
   BrandDreamweaver,
   BrandIconDocumentation,
-} from "page";
+} from "@resourcess/resources";
 
 type Category =
   | "Tecnología"

@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import "./mapas.css";
 import Sidebar from "../components/Sidebar";
-import "page/dist/index.css";
+import "@resourcess/resources/dist/index.css";
 import {
   MapDocumentation,
   mapCatalog,
   mapCategories,
   type MapEntry,
-} from "page";
+} from "@resourcess/resources";
 
 export default function MapasPage() {
   const [category, setCategory] = useState<string>(mapCategories[0].id);
